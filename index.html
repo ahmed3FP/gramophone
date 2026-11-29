@@ -188,14 +188,11 @@ html.radio.land .plinth{border-radius:22px}
 html.tv .tface{display:block}
 .tface>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 html.tv .player{display:flow-root}html.tv.land .player{display:flex}
-html.tv .plinth{margin-top:84px;border-radius:26px}
-html.tv.nolid .plinth,html.tv.land .plinth{margin-top:84px;border-radius:26px}
+html.tv .plinth{margin-top:0;border-radius:26px}
+html.tv.nolid .plinth,html.tv.land .plinth{margin-top:0;border-radius:26px}
 html.tv.nolid .plinth{padding-top:16px}
-html.tv.land .lid{margin:84px 0 0;border-radius:16px}
-.ant{display:none;position:absolute;left:50%;top:-86px;width:240px;height:92px;transform:translateX(-50%);overflow:visible;cursor:pointer}
-html.tv .ant{display:block}
-.ant.wig{animation:wig .6s ease-in-out}@keyframes wig{25%{transform:translateX(-50%) rotate(-4deg)}75%{transform:translateX(-50%) rotate(4deg)}}
-.tvscreen{position:absolute;left:5.6%;top:7.27%;width:68.8%;height:60.45%;border-radius:8.1%/10.5%;overflow:hidden;background:#0b0d0c;box-shadow:inset 0 0 30px rgba(0,0,0,.9)}
+html.tv.land .lid{margin:0;border-radius:16px}
+.tvscreen{position:absolute;left:4.6%;top:5%;width:71.8%;height:66.14%;border-radius:8.4%/10.3%;overflow:hidden;background:#0b0d0c;box-shadow:inset 0 0 30px rgba(0,0,0,.9)}
 .tvpic{position:absolute;inset:0;will-change:transform}
 .tvpic video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:none}
 .tvscreen.vid .tvpic video{display:block}
@@ -205,15 +202,19 @@ html.tv .ant{display:block}
 .tvcard b{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font:700 clamp(14px,4vw,22px)/1 var(--fs);color:#fff;background:#111;padding:6px 12px;border-radius:4px;white-space:nowrap}
 .tvcard.bars b{display:block}.tvcard b{display:none}
 .tvscreen.off .tvpic{opacity:0}
-.chk{position:absolute;left:89%;top:19.32%;width:14%;aspect-ratio:1;transform:translate(-50%,-50%);border:0;padding:0;border-radius:50%;background:none}
+.chk{position:absolute;left:90%;top:17.05%;width:13.4%;aspect-ratio:1;transform:translate(-50%,-50%);border:0;padding:0;border-radius:50%;background:none}
 .chk .crot{position:absolute;inset:0;border-radius:50%;transition:transform .25s cubic-bezier(.3,1.4,.5,1);background:repeating-conic-gradient(#1b120c 0 6deg,#3d2c1c 6deg 12deg);box-shadow:0 6px 12px rgba(0,0,0,.6),0 0 0 2px rgba(0,0,0,.5)}
 .chk .crot::before{content:"";position:absolute;inset:14%;border-radius:50%;background:conic-gradient(from 20deg,var(--m2),var(--m4) 15%,var(--m1) 32%,var(--m3) 50%,var(--m1) 68%,var(--m4) 84%,var(--m2));box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
 .chk .crot::after{content:"";position:absolute;left:calc(50% - 3px);top:6%;width:6px;height:30%;border-radius:3px;background:#b8201a}
-.tface .knob{position:absolute;left:89%;top:42.05%;width:11%;height:auto;aspect-ratio:1;transform:translate(-50%,-50%);padding:0}
+.tface .knob{position:absolute;left:90%;top:37.5%;width:10.6%;height:auto;aspect-ratio:1;transform:translate(-50%,-50%);padding:0}
 .tface .knob .cap{inset:6%}
 .tvl{font:600 22px var(--fa);fill:var(--lbl);text-anchor:middle;transition:fill .2s}
 .tvl.on{fill:var(--led)}
-#tvLamp{fill:#3a1410;transition:fill .3s}html.rlit #tvLamp{fill:#ff4a2a;filter:drop-shadow(0 0 6px #ff3a1a)}
+#tvLamp{fill:#3a1410;transition:fill .3s}
+#tvMeterOn,#tvBandOn{opacity:0;transition:opacity .9s}html.rlit #tvMeterOn,html.rlit #tvBandOn{opacity:1}
+.tface{--tink:#7a6646}html.rlit .tface{--tink:#3a2410}
+.mtk{stroke:var(--tink);stroke-width:2}.mtx{font:600 15px var(--fm);fill:var(--tink);text-anchor:middle}.mlb{font:700 15px var(--fa);fill:var(--tink);text-anchor:middle;letter-spacing:.5px}
+#tvBandHit{cursor:ew-resize;touch-action:none;pointer-events:all}html.rlit #tvLamp{fill:#ff4a2a;filter:drop-shadow(0 0 6px #ff3a1a)}
 #tvFx{position:fixed;z-index:6;pointer-events:none;overflow:hidden;display:none;left:0;top:0;width:0;height:0}
 html.tv #tvFx{display:block}
 #tvFx>*{position:absolute;inset:0}
@@ -424,7 +425,6 @@ background:#f3eadf;color:#1d1814;padding:11px 16px;border-radius:12px;font-size:
   </section>
 
   <section class="plinth" id="plinth">
-    <svg class="ant" id="ant" viewBox="0 0 240 92" role="button" tabindex="0"><path d="M120 80L26 8" stroke="url(#antG)" stroke-width="5" stroke-linecap="round"/><path d="M120 80L214 14" stroke="url(#antG)" stroke-width="5" stroke-linecap="round"/><circle cx="26" cy="8" r="7" fill="#d9dadc"/><circle cx="214" cy="14" r="7" fill="#d9dadc"/><ellipse cx="120" cy="84" rx="40" ry="14" fill="#1c1410"/><ellipse cx="120" cy="80" rx="30" ry="10" fill="#3a2a1e"/><defs><linearGradient id="antG"><stop offset="0" stop-color="#9a9da2"/><stop offset=".5" stop-color="#f3f4f5"/><stop offset="1" stop-color="#8a8d92"/></linearGradient></defs></svg>
     <div class="plate" id="plate">
       <button class="pbtn" id="pLid" data-ta="showLid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v6H4z"/><path d="M8 15l4 4 4-4"/></svg></button>
       <div class="ptitle"><b id="plTitle"></b><small id="plSub"></small></div>
@@ -487,21 +487,47 @@ background:#f3eadf;color:#1d1814;padding:11px 16px;border-radius:12px;font-size:
         <svg id="tsvg" viewBox="0 0 1000 880">
           <defs>
             <linearGradient id="tH" x1="0" x2="1" y1="0" y2="1"><stop offset="0" style="stop-color:var(--m4)"/><stop offset=".35" style="stop-color:var(--m2)"/><stop offset=".7" style="stop-color:var(--m3)"/><stop offset="1" style="stop-color:var(--m0)"/></linearGradient>
-            <pattern id="tCloth" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#9c8358"/><path d="M0 0L8 8M8 0L0 8" stroke="#6b5434" stroke-width="1.2" opacity=".6"/></pattern>
+            <radialGradient id="tR2" cx=".35" cy=".3" r=".8"><stop offset="0" style="stop-color:var(--m4)"/><stop offset=".5" style="stop-color:var(--m2)"/><stop offset="1" style="stop-color:var(--m0)"/></radialGradient>
+            <pattern id="tCloth" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#8e7650"/><path d="M0 0L6 6M6 0L0 6" stroke="#5e4a2c" stroke-width="1" opacity=".7"/></pattern>
+            <linearGradient id="louvG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+            <linearGradient id="tOn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0c4"/><stop offset="1" stop-color="#e9be6c"/></linearGradient>
+            <linearGradient id="tOff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9ccb0"/><stop offset="1" stop-color="#b7a682"/></linearGradient>
+            <linearGradient id="tGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset=".51" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            <symbol id="scw" viewBox="-8 -8 16 16"><circle r="7" fill="url(#tR2)" stroke="rgba(0,0,0,.55)" stroke-width="1"/><path d="M-4.6 0H4.6" stroke="#2c2c2c" stroke-width="1.8" stroke-linecap="round"/></symbol>
+            <clipPath id="mClip"><rect x="64" y="702" width="282" height="138" rx="10"/></clipPath>
           </defs>
-          <rect x="30" y="40" width="740" height="580" rx="78" fill="url(#tH)" stroke="rgba(0,0,0,.5)" stroke-width="3"/>
-          <rect x="44" y="52" width="712" height="556" rx="68" fill="#050605"/>
-          <circle cx="890" cy="170" r="88" fill="rgba(0,0,0,.35)"/>
-          <text class="tvl" id="tvl0" x="818" y="80"></text><text class="tvl" id="tvl1" x="890" y="56"></text><text class="tvl" id="tvl2" x="962" y="80"></text>
-          <circle cx="890" cy="370" r="64" fill="rgba(0,0,0,.3)"/>
-          <text class="tvl" id="tvlB" x="890" y="462"></text>
-          <rect x="815" y="492" width="150" height="330" rx="18" fill="url(#tCloth)" stroke="rgba(0,0,0,.45)" stroke-width="4"/>
-          <g fill="rgba(0,0,0,.35)"><rect x="815" y="510" width="150" height="6"/><rect x="815" y="538" width="150" height="6"/><rect x="815" y="566" width="150" height="6"/><rect x="815" y="594" width="150" height="6"/><rect x="815" y="622" width="150" height="6"/><rect x="815" y="650" width="150" height="6"/><rect x="815" y="678" width="150" height="6"/><rect x="815" y="706" width="150" height="6"/><rect x="815" y="734" width="150" height="6"/><rect x="815" y="762" width="150" height="6"/><rect x="815" y="790" width="150" height="6"/></g>
-          <rect x="30" y="652" width="760" height="170" rx="24" fill="url(#tCloth)" stroke="rgba(0,0,0,.45)" stroke-width="4"/>
-          <g fill="rgba(0,0,0,.32)"><rect x="50" y="660" width="8" height="154"/><rect x="74" y="660" width="8" height="154"/><rect x="98" y="660" width="8" height="154"/><rect x="122" y="660" width="8" height="154"/><rect x="146" y="660" width="8" height="154"/><rect x="170" y="660" width="8" height="154"/><rect x="194" y="660" width="8" height="154"/><rect x="218" y="660" width="8" height="154"/><rect x="242" y="660" width="8" height="154"/><rect x="266" y="660" width="8" height="154"/><rect x="290" y="660" width="8" height="154"/><rect x="314" y="660" width="8" height="154"/><rect x="338" y="660" width="8" height="154"/><rect x="362" y="660" width="8" height="154"/><rect x="386" y="660" width="8" height="154"/><rect x="410" y="660" width="8" height="154"/><rect x="434" y="660" width="8" height="154"/><rect x="458" y="660" width="8" height="154"/><rect x="482" y="660" width="8" height="154"/><rect x="506" y="660" width="8" height="154"/><rect x="530" y="660" width="8" height="154"/><rect x="554" y="660" width="8" height="154"/><rect x="578" y="660" width="8" height="154"/><rect x="602" y="660" width="8" height="154"/><rect x="626" y="660" width="8" height="154"/><rect x="650" y="660" width="8" height="154"/><rect x="674" y="660" width="8" height="154"/><rect x="698" y="660" width="8" height="154"/><rect x="722" y="660" width="8" height="154"/><rect x="746" y="660" width="8" height="154"/><rect x="770" y="660" width="8" height="154"/></g>
-          <rect x="300" y="708" width="220" height="58" rx="29" fill="url(#tH)" stroke="rgba(0,0,0,.45)" stroke-width="2"/>
-          <text id="tBrand" x="410" y="748" style="font:700 30px var(--fs);fill:var(--mink);text-anchor:middle"></text>
-          <circle cx="92" cy="737" r="14" fill="#1a0c0a" stroke="rgba(0,0,0,.6)" stroke-width="3"/><circle id="tvLamp" cx="92" cy="737" r="9"/>
+          <rect x="20" y="20" width="770" height="630" rx="84" fill="url(#tH)" stroke="rgba(0,0,0,.5)" stroke-width="3"/>
+          <rect x="34" y="32" width="742" height="606" rx="74" fill="#050605"/>
+          <use href="#scw" x="44" y="44" width="16" height="16" transform="rotate(60 52 52)"/><use href="#scw" x="750" y="44" width="16" height="16" transform="rotate(77 758 52)"/><use href="#scw" x="44" y="610" width="16" height="16" transform="rotate(26 52 618)"/><use href="#scw" x="750" y="610" width="16" height="16" transform="rotate(101 758 618)"/>
+          <circle cx="900" cy="150" r="84" fill="rgba(0,0,0,.35)"/>
+          <text class="tvl" id="tvl0" x="829" y="66"></text><text class="tvl" id="tvl1" x="900" y="42"></text><text class="tvl" id="tvl2" x="971" y="66"></text>
+          <circle cx="900" cy="330" r="62" fill="rgba(0,0,0,.3)"/>
+          <text class="tvl" id="tvlB" x="900" y="414"></text>
+          <rect x="828" y="440" width="144" height="412" rx="16" fill="url(#tH)" stroke="rgba(0,0,0,.5)" stroke-width="2"/>
+          <rect x="840" y="456" width="120" height="380" rx="8" fill="url(#tCloth)" stroke="rgba(0,0,0,.6)" stroke-width="3"/>
+          <rect x="846" y="470" width="108" height="30" rx="6" style="fill:var(--wood)"/><rect x="846" y="470" width="108" height="30" rx="6" fill="url(#louvG)"/><rect x="846" y="528" width="108" height="30" rx="6" style="fill:var(--wood)"/><rect x="846" y="528" width="108" height="30" rx="6" fill="url(#louvG)"/><rect x="846" y="586" width="108" height="30" rx="6" style="fill:var(--wood)"/><rect x="846" y="586" width="108" height="30" rx="6" fill="url(#louvG)"/><rect x="846" y="644" width="108" height="30" rx="6" style="fill:var(--wood)"/><rect x="846" y="644" width="108" height="30" rx="6" fill="url(#louvG)"/><rect x="846" y="702" width="108" height="30" rx="6" style="fill:var(--wood)"/><rect x="846" y="702" width="108" height="30" rx="6" fill="url(#louvG)"/><rect x="846" y="760" width="108" height="30" rx="6" style="fill:var(--wood)"/><rect x="846" y="760" width="108" height="30" rx="6" fill="url(#louvG)"/>
+          <use href="#scw" x="832" y="444" width="16" height="16" transform="rotate(122 840 452)"/><use href="#scw" x="952" y="444" width="16" height="16" transform="rotate(39 960 452)"/><use href="#scw" x="832" y="832" width="16" height="16" transform="rotate(23 840 840)"/><use href="#scw" x="952" y="832" width="16" height="16" transform="rotate(17 960 840)"/>
+          <rect x="20" y="676" width="790" height="184" rx="20" fill="url(#tH)" stroke="rgba(0,0,0,.5)" stroke-width="2"/>
+          <rect x="30" y="686" width="770" height="164" rx="14" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="2"/>
+          <use href="#scw" x="32" y="688" width="16" height="16" transform="rotate(5 40 696)"/><use href="#scw" x="782" y="688" width="16" height="16" transform="rotate(102 790 696)"/><use href="#scw" x="32" y="832" width="16" height="16" transform="rotate(140 40 840)"/><use href="#scw" x="782" y="832" width="16" height="16" transform="rotate(74 790 840)"/>
+          <rect x="60" y="698" width="290" height="146" rx="12" fill="#1a140e"/>
+          <rect x="64" y="702" width="282" height="138" rx="10" fill="url(#tOff)"/>
+          <rect id="tvMeterOn" x="64" y="702" width="282" height="138" rx="10" fill="url(#tOn)"/>
+          <g clip-path="url(#mClip)"><line class="mtk" x1="131.5" y1="780.3" x2="119.2" y2="770.0"/><line class="mtk" x1="132.2" y1="769.2" x2="125.8" y2="762.8"/><line class="mtk" x1="138.8" y1="763.1" x2="133.0" y2="756.2"/><line class="mtk" x1="145.9" y1="757.6" x2="140.8" y2="750.3"/><line class="mtk" x1="153.5" y1="752.8" x2="149.0" y2="745.0"/><line class="mtk" x1="164.4" y1="755.0" x2="157.7" y2="740.5"/><line class="mtk" x1="169.8" y1="745.2" x2="166.7" y2="736.8"/><line class="mtk" x1="178.3" y1="742.5" x2="176.0" y2="733.8"/><line class="mtk" x1="187.1" y1="740.6" x2="185.6" y2="731.7"/><line class="mtk" x1="196.0" y1="739.4" x2="195.2" y2="730.4"/><line class="mtk" x1="205.0" y1="746.0" x2="205.0" y2="730.0"/><line class="mtk" x1="214.0" y1="739.4" x2="214.8" y2="730.4"/><line class="mtk" x1="222.9" y1="740.6" x2="224.4" y2="731.7"/><line class="mtk" x1="231.7" y1="742.5" x2="234.0" y2="733.8"/><line class="mtk" x1="240.2" y1="745.2" x2="243.3" y2="736.8"/><line class="mtk" x1="245.6" y1="755.0" x2="252.3" y2="740.5"/><line class="mtk" style="stroke:#b8201a" x1="256.5" y1="752.8" x2="261.0" y2="745.0"/><line class="mtk" style="stroke:#b8201a" x1="264.1" y1="757.6" x2="269.2" y2="750.3"/><line class="mtk" style="stroke:#b8201a" x1="271.2" y1="763.1" x2="277.0" y2="756.2"/><line class="mtk" style="stroke:#b8201a" x1="277.8" y1="769.2" x2="284.2" y2="762.8"/><line class="mtk" style="stroke:#b8201a" x1="278.5" y1="780.3" x2="290.8" y2="770.0"/><text class="mtx" x="106.9" y="764.7">0</text><text class="mtx" x="150.9" y="731.0">2</text><text class="mtx" x="205.0" y="719.0">4</text><text class="mtx" x="259.1" y="731.0">6</text><text class="mtx" x="303.1" y="764.7">8</text>
+            <text class="mlb" id="tvSigL" x="205" y="806"></text>
+            <g id="tvNeedle"><line x1="205" y1="842" x2="205" y2="722" stroke="#1d1712" stroke-width="3" stroke-linecap="round"/></g>
+            <circle cx="205" cy="842" r="16" fill="url(#tR2)" stroke="rgba(0,0,0,.5)"/>
+          </g>
+          <rect x="64" y="702" width="282" height="138" rx="10" fill="url(#tGlass)" pointer-events="none"/>
+          <circle cx="371" cy="771" r="13" fill="#1a0c0a" stroke="rgba(0,0,0,.6)" stroke-width="3"/><circle id="tvLamp" cx="371" cy="771" r="8"/>
+          <rect x="392" y="712" width="368" height="122" rx="12" fill="#1a140e"/>
+          <rect x="396" y="716" width="360" height="114" rx="10" fill="url(#tOff)"/>
+          <rect id="tvBandOn" x="396" y="716" width="360" height="114" rx="10" fill="url(#tOn)"/>
+          <line class="mtk" x1="412.0" y1="752" x2="412.0" y2="772"/><line class="mtk" x1="420.2" y1="760" x2="420.2" y2="772"/><line class="mtk" x1="428.4" y1="760" x2="428.4" y2="772"/><line class="mtk" x1="436.6" y1="760" x2="436.6" y2="772"/><line class="mtk" x1="444.8" y1="760" x2="444.8" y2="772"/><line class="mtk" x1="453.0" y1="760" x2="453.0" y2="772"/><line class="mtk" x1="461.2" y1="760" x2="461.2" y2="772"/><line class="mtk" x1="469.4" y1="760" x2="469.4" y2="772"/><line class="mtk" x1="477.6" y1="752" x2="477.6" y2="772"/><line class="mtk" x1="485.8" y1="760" x2="485.8" y2="772"/><line class="mtk" x1="494.0" y1="760" x2="494.0" y2="772"/><line class="mtk" x1="502.2" y1="760" x2="502.2" y2="772"/><line class="mtk" x1="510.4" y1="760" x2="510.4" y2="772"/><line class="mtk" x1="518.6" y1="760" x2="518.6" y2="772"/><line class="mtk" x1="526.8" y1="760" x2="526.8" y2="772"/><line class="mtk" x1="535.0" y1="760" x2="535.0" y2="772"/><line class="mtk" x1="543.2" y1="752" x2="543.2" y2="772"/><line class="mtk" x1="551.4" y1="760" x2="551.4" y2="772"/><line class="mtk" x1="559.6" y1="760" x2="559.6" y2="772"/><line class="mtk" x1="567.8" y1="760" x2="567.8" y2="772"/><line class="mtk" x1="576.0" y1="760" x2="576.0" y2="772"/><line class="mtk" x1="584.2" y1="760" x2="584.2" y2="772"/><line class="mtk" x1="592.4" y1="760" x2="592.4" y2="772"/><line class="mtk" x1="600.6" y1="760" x2="600.6" y2="772"/><line class="mtk" x1="608.8" y1="752" x2="608.8" y2="772"/><line class="mtk" x1="617.0" y1="760" x2="617.0" y2="772"/><line class="mtk" x1="625.2" y1="760" x2="625.2" y2="772"/><line class="mtk" x1="633.4" y1="760" x2="633.4" y2="772"/><line class="mtk" x1="641.6" y1="760" x2="641.6" y2="772"/><line class="mtk" x1="649.8" y1="760" x2="649.8" y2="772"/><line class="mtk" x1="658.0" y1="760" x2="658.0" y2="772"/><line class="mtk" x1="666.2" y1="760" x2="666.2" y2="772"/><line class="mtk" x1="674.4" y1="752" x2="674.4" y2="772"/><line class="mtk" x1="682.6" y1="760" x2="682.6" y2="772"/><line class="mtk" x1="690.8" y1="760" x2="690.8" y2="772"/><line class="mtk" x1="699.0" y1="760" x2="699.0" y2="772"/><line class="mtk" x1="707.2" y1="760" x2="707.2" y2="772"/><line class="mtk" x1="715.4" y1="760" x2="715.4" y2="772"/><line class="mtk" x1="723.6" y1="760" x2="723.6" y2="772"/><line class="mtk" x1="731.8" y1="760" x2="731.8" y2="772"/><line class="mtk" x1="740.0" y1="752" x2="740.0" y2="772"/><text class="mtx" x="412.0" y="744">54</text><text class="mtx" x="494.0" y="744">88</text><text class="mtx" x="576.0" y="744">108</text><text class="mtx" x="658.0" y="744">174</text><text class="mtx" x="740.0" y="744">216</text>
+          <text class="mlb" id="tvMhzL" x="576" y="812"></text>
+          <g id="tvPtr"><rect x="-2.5" y="722" width="5" height="102" fill="#b8201a"/></g>
+          <rect x="396" y="716" width="360" height="114" rx="10" fill="url(#tGlass)" pointer-events="none"/>
+          <rect id="tvBandHit" x="392" y="706" width="372" height="134" fill="transparent" role="slider" tabindex="0"/>
         </svg>
         <div class="tvscreen off" id="tvScreen"><div class="tvpic" id="tvPic"><video id="au" preload="auto" playsinline webkit-playsinline></video><div class="tvcard bars" id="tvCard"><b id="tvCardT"></b></div></div></div>
         <button class="chk" id="chk"><span class="crot" id="crot"></span></button>
@@ -652,7 +678,7 @@ const store={get(k,d){try{const v=localStorage.getItem('gph.'+k);return v==null?
 
 /* ---------------- i18n ---------------- */
 const T={
-ar:{tv:'تلفزيون قديم',glitch:'تشويش الصورة',tvf:['أ/ب','باهت','ملوّن'],tvfName:['أبيض وأسود','ألوان باهتة','ألوان طبيعية'],chT:'مقبض القنوات: يبدّل فلتر الصورة',bright:'السطوع',antT:'الهوائي: تشغيل/إيقاف تشويش الصورة',footTV:'أدر مقبض القنوات لتبديل الأبيض والأسود والألوان الباهتة والطبيعية، واضغط الهوائي لتشغيل التشويش أو إيقافه.',noVideo:'هذا الملف صوتي فقط، تظهر صورته على الشاشة',
+ar:{tv:'تلفزيون قديم',glitch:'تشويش الصورة',tvf:['أ/ب','باهت','ملوّن'],tvfName:['أبيض وأسود','ألوان باهتة','ألوان طبيعية'],chT:'مقبض القنوات: يبدّل فلتر الصورة',bright:'السطوع',sigL:'الإشارة',mhzL:'ميغاهرتز',bandT:'مؤشر التردد: اسحبه للتقديم والترجيع',footTV:'أدر مقبض القنوات لتبديل الأبيض والأسود والألوان الباهتة والطبيعية، واسحب مؤشر التردد الأحمر للتقديم والترجيع.',noVideo:'هذا الملف صوتي فقط، تظهر صورته على الشاشة',
  skin:'شكل المشغّل',gramo:'جرامافون',radio:'راديو قديم',switchSkin:'تبديل شكل المشغّل',static:'تشويش',brand:'الأثير',tuneT:'مقبض الضبط: أدره للتقديم والترجيع',dialT:'مؤشر الموجة',cities:['القاهرة','بغداد','دمشق','بيروت','مسقط','تونس'],footRadio:'اسحب مؤشر الموجة الأحمر أو أدر مقبض الضبط للتقديم والترجيع.',
  nowPlaying:'يُعزف الآن',upNext:'التالي',power:'تشغيل',start:'بدء',stop:'إيقاف',volume:'الصوت',bass:'الجهير',treble:'الحدّة',crackle:'خشخشة',pitch:'السرعة',
  addMusic:'أضف موسيقى',library:'مكتبتي',repeat:'تكرار',shuffle:'عشوائي',prev:'السابق',next:'التالي',speed:'سرعة الدوران',startStop:'بدء / إيقاف',seek:'موضع التشغيل',settings:'الإعدادات',close:'إغلاق',
@@ -674,7 +700,7 @@ ar:{tv:'تلفزيون قديم',glitch:'تشويش الصورة',tvf:['أ/ب','
  tapVideo:'اضغط على الفيديو مرة لبدء الصوت',tapVideoPlay:'اضغط زر التشغيل في الفيديو، ثم أغلقه بـ × ويبقى الصوت',ytLoading:'جارٍ تجهيز يوتيوب…',noFiles:'لم أجد ملفات صوتية بين ما اخترت.',fileErr:'تعذّر تشغيل هذا الملف.',bgErr:'تعذّر حفظ الصورة.',
  del:'حذف',up:'لأعلى',down:'لأسفل',
  footNote:'اسحب الذراع إلى أي نقطة على الأسطوانة لتبدأ منها، أو أدِر الأسطوانة بإصبعك للتقديم والترجيع.',kSpace:'بدء/إيقاف',kSeek:'تقديم وترجيع',kTrack:'المقطع التالي/السابق',labelSide:'الوجه أ'},
-en:{tv:'Old TV',glitch:'Glitches',tvf:['B/W','FADED','COLOR'],tvfName:['Black & white','Faded colour','Natural colour'],chT:'Channel knob: switches the picture filter',bright:'Bright',antT:'Antenna: glitches on/off',footTV:'Turn the channel knob for black & white, faded or natural colour, and tap the antenna to switch glitches on or off.',noVideo:'Audio-only file: its cover shows on screen',
+en:{tv:'Old TV',glitch:'Glitches',tvf:['B/W','FADED','COLOR'],tvfName:['Black & white','Faded colour','Natural colour'],chT:'Channel knob: switches the picture filter',bright:'Bright',sigL:'SIGNAL',mhzL:'MHz',bandT:'Frequency pointer: drag to scrub',footTV:'Turn the channel knob for black & white, faded or natural colour, and drag the red frequency pointer to scrub.',noVideo:'Audio-only file: its cover shows on screen',
  skin:'Player style',gramo:'Gramophone',radio:'Old radio',switchSkin:'Switch player style',static:'Static',brand:'ETHER',tuneT:'Tuning knob: turn it to scrub',dialT:'Dial pointer',cities:['Cairo','Baghdad','Damascus','Beirut','Muscat','Tunis'],footRadio:'Drag the red dial pointer or turn the tuning knob to scrub.',
  nowPlaying:'Now playing',upNext:'Up next',power:'Power',start:'Start',stop:'Stop',volume:'Volume',bass:'Bass',treble:'Treble',crackle:'Crackle',pitch:'Pitch',
  addMusic:'Add music',library:'Library',repeat:'Repeat',shuffle:'Shuffle',prev:'Previous',next:'Next',speed:'Speed',startStop:'Start / Stop',seek:'Position',settings:'Settings',close:'Close',
@@ -754,7 +780,7 @@ function applyEQ(){if(!ac)return;bassF.gain.value=(S.bass-.5)*24;trebF.gain.valu
 function applyVol(){if(ac&&volGain&&!braking)volGain.gain.setTargetAtTime(gainFor(S.vol),ac.currentTime,.03);if(!ac)au.volume=S.vol;if(ytOK())yt.setVolume(Math.round(S.vol*100));applyCrackle()}
 function applyCrackle(){if(!ac||!crk)return;const on=S.crackle&&S.power&&ARM.state==='down'&&!hand&&!dialDrag;const rad=S.skin==='radio';
  crk.gain.setTargetAtTime(on&&S.skin==='gramo'?.55*S.vol:0,ac.currentTime,on?.15:.05);
- if(rstat)rstat.gain.setTargetAtTime(rad?(tuning&&S.power?.6:on?.14:0)*S.vol:0,ac.currentTime,tuning?.03:.12)}
+ if(rstat)rstat.gain.setTargetAtTime(S.skin!=='gramo'&&tuning&&S.power?.6*S.vol:rad&&on?.14*S.vol:0,ac.currentTime,tuning?.03:.12)}
 function makeStatic(){const sr=ac.sampleRate,n=Math.floor(sr*6),b=ac.createBuffer(2,n,sr);
  for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);let lp=0;for(let i=0;i<n;i++){const x=i/sr;lp=lp*.35+(Math.random()*2-1)*.65;d[i]=lp*.12*(.6+.4*Math.sin(2*Math.PI*x/3+ch*1.7))}
   for(let k=0;k<45;k++){const at=Math.random()*n|0,amp=(Math.random()*.25)*(Math.random()<.5?-1:1),len=30+Math.random()*200|0;for(let j=0;j<len&&at+j<n;j++)d[at+j]+=amp*Math.exp(-j/(len/4))}}
@@ -1024,7 +1050,7 @@ function tvFilter(){return TVF[S.tvf]+` brightness(${(.6+S.tvb*.8).toFixed(2)})`
 function applyTV(){const f=tvFilter();tvPic.style.filter=f;ytWrap.style.filter=S.skin==='tv'?f:'';
  $('#crot').style.transform=`rotate(${[-40,0,40][S.tvf]}deg)`;[0,1,2].forEach(i=>$('#tvl'+i).classList.toggle('on',i===S.tvf));
  $('#chk').setAttribute('aria-valuetext',t('tvfName')[S.tvf])}
-function buildTVLabels(){const L=t('tvf');[0,1,2].forEach(i=>$('#tvl'+i).textContent=L[i]);$('#tvlB').textContent=t('bright');$('#tBrand').textContent=t('brand')}
+function buildTVLabels(){const L=t('tvf');[0,1,2].forEach(i=>$('#tvl'+i).textContent=L[i]);$('#tvlB').textContent=t('bright');$('#tvSigL').textContent=t('sigL');$('#tvMhzL').textContent=t('mhzL')}
 function clearTVPos(){['left','top','width','height','borderRadius','transform','filter'].forEach(k=>{ytWrap.style[k]=''});ytWrap.classList.remove('tvhide');ytHost.style.transform=''}
 function placeTV(){const r=tvScreen.getBoundingClientRect();const br=`${(r.width*.081).toFixed(1)}px / ${(r.height*.105).toFixed(1)}px`;
  for(const el of [ytWrap,tvFx]){el.style.left=r.left+'px';el.style.top=r.top+'px';el.style.width=r.width+'px';el.style.height=r.height+'px';el.style.borderRadius=br}
@@ -1032,9 +1058,18 @@ function placeTV(){const r=tvScreen.getBoundingClientRect();const br=`${(r.width
 function tvPowerFx(on){tvFx.classList.remove('pon','poff');void tvFx.offsetWidth;tvFx.classList.add(on?'pon':'poff');if(on)setTimeout(()=>tvFx.classList.remove('pon'),800)}
 $('#chk').addEventListener('click',()=>{ensureAudio();click();S.tvf=(S.tvf+1)%3;store.set('tvf',S.tvf);applyTV();toast(t('tvfName')[S.tvf]);if(S.power){glitchUntil=performance.now()+260;gType='jit';gStart=performance.now()}});
 $('#chk').addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowUp:1,ArrowLeft:2,ArrowDown:2}[e.key];if(!k)return;e.preventDefault();e.stopPropagation();S.tvf=(S.tvf+k)%3;store.set('tvf',S.tvf);applyTV()});
-const antEl=$('#ant');const antAct=()=>{ensureAudio();click();antEl.classList.remove('wig');void antEl.getBoundingClientRect();antEl.classList.add('wig');S.crackle=!S.crackle;store.set('crackle',S.crackle);applyCrackle();renderControls();if(S.power){glitchUntil=performance.now()+400;gType='tear';gStart=performance.now()}};
-antEl.addEventListener('click',antAct);antEl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();antAct()}});
+const tvBand=$('#tvBandHit'),tsvg=$('#tsvg'),tvNeedle=$('#tvNeedle'),tvPtr=$('#tvPtr');
+const bandF=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(tsvg.getScreenCTM().inverse());return clamp((p.x-412)/328,0,.995)};
+tvBand.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();ensureAudio();if(!cur())return;const wasDown=ARM.state==='down';if(wasDown)E.pause();
+ dialDrag={wasDown,f:bandF(e)};tuning=true;applyCrackle();showProgress(dialDrag.f*E.dur(),E.dur());try{tvBand.setPointerCapture(e.pointerId)}catch(x){}});
+tvBand.addEventListener('pointermove',e=>{if(!dialDrag)return;dialDrag.f=bandF(e);const du=E.dur();showProgress(dialDrag.f*du,du)});
+tvBand.addEventListener('pointerup',()=>endDial());tvBand.addEventListener('pointercancel',()=>endDial());
+tvBand.addEventListener('keydown',e=>radioKey(e));
 function drawTV(n){placeTV();const tr=cur(),on=S.power,playing=ARM.state==='down';
+ {const d=E.dur();let f;if(dialDrag)f=dialDrag.f;else f=d>0?(playing?E.time():S.pos)/d:0;tvPtr.setAttribute('transform',`translate(${(412+328*clamp(f||0,0,1)).toFixed(1)} 0)`);
+  let tgt=0;if(playing&&!dialDrag){if(kind()==='file'&&an&&!au.paused){an.getByteTimeDomainData(anBuf);let sm=0;for(let i=0;i<anBuf.length;i++){const v=(anBuf[i]-128)/128;sm+=v*v}tgt=Math.min(1,Math.sqrt(sm/anBuf.length)*3.2)}else if(kind()==='yt')tgt=.45+.22*Math.sin(n/190)*Math.sin(n/57)+Math.random()*.12}
+  if(tuning)tgt=.2+Math.random()*.5;if(!on)tgt=0;level+=(tgt-level)*.18;
+  tvNeedle.setAttribute('transform',`rotate(${(-50+100*clamp(level,0,1)).toFixed(1)} 205 842)`)}
  if(tvLastPower!==null&&tvLastPower!==on)tvPowerFx(on);tvLastPower=on;
  const isYT=!!(tr&&tr.type==='yt'),hasVid=!!(tr&&tr.type==='file'&&au.videoWidth>0);
  const showYT=on&&isYT&&(playing||directMode||ytWrap.classList.contains('tap'));
@@ -1172,7 +1207,7 @@ function applyLang(l){lang=T[l]?l:'ar';store.set('lang',lang);R.lang=lang;R.dir=
  $$('[data-tp]').forEach(el=>el.placeholder=t(el.dataset.tp));
  $$('[data-ta]').forEach(el=>{el.setAttribute('aria-label',t(el.dataset.ta));el.title=t(el.dataset.ta)});
  $('#cue').setAttribute('aria-label',t('cue'));$('#rest').setAttribute('aria-label',t('restArm'));$('#lampBtn').setAttribute('aria-label',t('lampT'));$('#armHit').setAttribute('aria-label',t('seek'));
- buildTVLabels();$('#chk').setAttribute('aria-label',t('chT'));$('#chk').title=t('chT');$('#ant').setAttribute('aria-label',t('antT'));
+ buildTVLabels();$('#chk').setAttribute('aria-label',t('chT'));$('#chk').title=t('chT');$('#tvBandHit').setAttribute('aria-label',t('bandT'));
  $('#tune').setAttribute('aria-label',t('tuneT'));$('#dialHit').setAttribute('aria-label',t('dialT'));buildDial();
  {const c=$('#lblCrk');c.dataset.t={radio:'static',tv:'glitch'}[S.skin]||'crackle';c.textContent=t(c.dataset.t);const f=$('#footT');f.dataset.t={radio:'footRadio',tv:'footTV'}[S.skin]||'footNote';f.textContent=t(f.dataset.t)}
  buildSwatches();renderAll();fit()}
