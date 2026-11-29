@@ -37,7 +37,8 @@ button:focus-visible,[tabindex]:focus-visible,input:focus-visible,textarea:focus
 #scene::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 45%,transparent 45%,rgba(0,0,0,.45))}
 #safe{position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 #ytWrap{position:fixed;left:50%;top:50%;width:240px;height:240px;transform:translate(-50%,-50%);z-index:0;background:#000}
-#ytWrap iframe{display:block;width:100%;height:100%;border:0}
+#ytHost{position:absolute;inset:0}#ytWrap iframe{display:block;width:100%;height:100%;border:0}
+#ytX{display:none;position:absolute;top:-16px;right:-16px;width:36px;height:36px;border-radius:50%;border:0;background:#f3eadf;color:#1d1814;font-size:22px;line-height:36px;box-shadow:0 2px 8px rgba(0,0,0,.6)}#ytWrap.tap #ytX{display:block}
 #ytWrap.tap{z-index:40;width:min(86vw,380px);height:calc(min(86vw,380px) * .5625);border-radius:12px;box-shadow:0 0 0 4px var(--accent),0 20px 60px rgba(0,0,0,.8)}
 #ytWrap.tap::before{content:attr(data-cap);position:absolute;bottom:100%;left:0;right:0;margin-bottom:12px;text-align:center;color:#fff;font-weight:600;text-shadow:0 1px 4px #000}
 .stage{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:max(14px,env(safe-area-inset-top)) 10px max(18px,env(safe-area-inset-bottom))}
@@ -205,8 +206,9 @@ background:repeating-conic-gradient(rgba(0,0,0,.5) 0 1.4deg,transparent 1.4deg 2
 /* ---------- Fit modes: cover hidden and/or landscape ---------- */
 html.fit,html.fit body{height:100%;overflow:hidden}
 html.fit .stage{position:fixed;inset:0;min-height:0;padding:0}
-html.fit .player{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center;width:440px}
+html.fit .player{position:absolute;left:var(--cx,50%);top:var(--cy,50%);transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center;width:440px}
 html.fit .foot{display:none}
+@media (hover:none) and (pointer:coarse){html.fit,html.fit body{height:auto;overflow:visible}html.fit body{min-height:calc(100lvh + 120px)}}
 html.nolid .lid{display:none!important}
 html.nolid .plinth{margin-top:0;border-radius:22px;padding-top:16px}
 html.nolid .plate{display:flex}
@@ -217,7 +219,7 @@ html.land .lid .hinge{display:none}
 html.land .lid .title{font-size:22px}
 html.land .lid-main{grid-template-columns:132px minmax(0,1fr);gap:14px}
 html.land .upnext{margin-top:auto;padding-top:12px}
-html.land .plinth{flex:none;margin:0;border-radius:5px 22px 22px 5px;padding:20px 22px;grid-template-columns:430px 300px;grid-template-rows:auto 1fr;grid-template-areas:"deck plate" "deck ctrls";column-gap:22px;align-items:start}
+html.land .plinth{flex:none;margin:0;border-radius:5px 22px 22px 5px;padding:16px 18px;grid-template-columns:430px 300px;grid-template-rows:auto 1fr;grid-template-areas:"deck plate" "deck ctrls";column-gap:22px;align-items:start}
 html.land.nolid .plinth{border-radius:22px}
 html.land .deck{width:430px;margin:0;align-self:center}
 html.land .plate{margin-bottom:12px}
@@ -243,6 +245,15 @@ textarea::placeholder{color:#8d7c6c}
 .cta{margin-top:10px;width:100%;height:48px;border:0;border-radius:12px;background:var(--accent);color:#fff;font-weight:600;font-size:16px}
 .cta:disabled{opacity:.6}
 .hint{font-size:14px;color:#bba996;margin:10px 0 0}
+.ytb{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:#c4302b;color:#fff;text-decoration:none;margin-bottom:14px;box-shadow:0 6px 16px rgba(196,48,43,.35)}
+.ytb svg{width:40px;height:40px;flex:none;color:#fff}.ytb svg path{fill:#c4302b}
+.ytb b{display:block;font-size:17px}.ytb small{display:block;font-size:13px;opacity:.9;line-height:1.4}
+.back{border:1px solid rgba(255,181,74,.45);background:rgba(255,181,74,.08);border-radius:14px;padding:12px 14px;margin-bottom:14px}
+.back p{margin:0 0 4px;font-size:14px;color:#f1dcc0}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+.cta.ghost{background:none;border:1px solid #6a5444;color:#f1e7da}
+.cta.pulse{animation:pulse 1s ease-in-out 3}@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(178,58,42,.35)}}
+a.pbtn{text-decoration:none}a.pbtn svg path{fill:var(--m3)}
 .warn{font-size:14px;color:#ffcf9a;background:rgba(255,160,60,.1);border:1px solid rgba(255,160,60,.3);border-radius:10px;padding:10px 12px;margin:12px 0 0}
 .drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:150px;border:2px dashed #6a5444;border-radius:16px;text-align:center;padding:18px;cursor:pointer;background:rgba(255,255,255,.02);position:relative}
 .drop:hover,.drop.over{border-color:var(--led);background:rgba(255,180,80,.06)}
@@ -291,7 +302,7 @@ background:#f3eadf;color:#1d1814;padding:11px 16px;border-radius:12px;font-size:
 <body>
 <div id="scene"></div>
 <div id="safe"></div>
-<div id="ytWrap"><div id="ytFrame"></div></div>
+<div id="ytWrap"><div id="ytHost"><div id="ytFrame"></div></div><button id="ytX" aria-label="×">×</button></div>
 
 <div class="stage" id="stage">
 <main class="player" id="player">
@@ -329,6 +340,7 @@ background:#f3eadf;color:#1d1814;padding:11px 16px;border-radius:12px;font-size:
     <div class="plate" id="plate">
       <button class="pbtn" id="pLid" data-ta="showLid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v6H4z"/><path d="M8 15l4 4 4-4"/></svg></button>
       <div class="ptitle"><b id="plTitle"></b><small id="plSub"></small></div>
+      <a class="pbtn" id="pYT" href="https://m.youtube.com/?app=m&amp;persist_app=1" target="_blank" rel="noopener" data-ta="browseYT"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg></a>
       <button class="pbtn" id="pFull" data-ta="fullscreen" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       <button class="pbtn" id="pSet" data-ta="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
     </div>
@@ -436,8 +448,10 @@ background:#f3eadf;color:#1d1814;padding:11px 16px;border-radius:12px;font-size:
     <button class="tab" role="tab" data-tab="file" aria-selected="false" data-t="tabFile"></button>
   </div>
   <div data-pane="yt">
+    <a class="ytb" id="ytBrowse" href="https://m.youtube.com/?app=m&amp;persist_app=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg><span><b data-t="browseYT"></b><small data-t="browseSub"></small></span></a>
+    <div class="back" id="ytBack" hidden><p data-t="backHint"></p><button class="cta" id="ytPastePlay" data-t="pastePlay"></button></div>
     <textarea id="ytIn" rows="3" dir="ltr" data-tp="ytPh" autocomplete="off" spellcheck="false"></textarea>
-    <button class="cta" id="ytAdd" data-t="addBtn"></button>
+    <div class="two"><button class="cta" id="ytPlay" data-t="playNow"></button><button class="cta ghost" id="ytAdd" data-t="addBtn"></button></div>
     <p class="hint" data-t="ytHint"></p>
     <p class="warn" id="hostWarn" hidden data-t="needHost"></p>
   </div>
@@ -473,6 +487,7 @@ background:#f3eadf;color:#1d1814;padding:11px 16px;border-radius:12px;font-size:
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const R=document.documentElement;
+const isIOS=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const fmt=t=>{if(!isFinite(t)||t<0)t=0;t=Math.floor(t);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')};
@@ -484,36 +499,40 @@ ar:{nowPlaying:'يُعزف الآن',upNext:'التالي',power:'تشغيل',st
  addMusic:'أضف موسيقى',library:'مكتبتي',repeat:'تكرار',shuffle:'عشوائي',prev:'السابق',next:'التالي',speed:'سرعة الدوران',startStop:'بدء / إيقاف',seek:'موضع التشغيل',settings:'الإعدادات',close:'إغلاق',
  cue:'رفع/إنزال الإبرة',handCue:'الأسطوانة: أدِرها بيدك للتقديم والترجيع',hideLid:'إخفاء الغطاء',showLid:'إظهار الغطاء',showLidSet:'إظهار الغطاء العلوي',fullscreen:'ملء الشاشة',restArm:'مسند الذراع: إرجاع الذراع وإيقاف',lampT:'مصباح الصحن',
  emptyTitle:'ضع أسطوانة',emptySub:'أضف رابط يوتيوب أو ملفاً صوتياً من جهازك',noNext:'نهاية الأسطوانة',
- addTitle:'أضف موسيقى',tabYT:'رابط يوتيوب',tabFile:'من ملفاتي',ytPh:'الصق رابط فيديو أو قائمة تشغيل من يوتيوب…',addBtn:'أضف إلى المكتبة',
+ addTitle:'أضف موسيقى',tabYT:'رابط يوتيوب',tabFile:'من ملفاتي',ytPh:'الصق رابط فيديو أو قائمة تشغيل من يوتيوب…',addBtn:'أضف للمكتبة فقط',
+ browseYT:'تصفّح يوتيوب',browseSub:'اختر المقطع، ثم «مشاركة» ← «نسخ الرابط» وارجع هنا',backHint:'رجعت من يوتيوب؟ إذا نسخت رابط المقطع اضغط هنا:',pastePlay:'الصق الرابط وشغّل الآن',playNow:'شغّل الآن',pasteManual:'اضغط مطولاً في المربع واختر «لصق»، ثم «شغّل الآن».',noLinkClip:'لم أجد رابط يوتيوب منسوخاً.',
  ytHint:'يمكنك لصق عدة روابط مرة واحدة، كل رابط في سطر. روابط قوائم التشغيل تُضاف كاملة. يُشغَّل الصوت فقط.',fileDrop:'اختر ملفات صوتية أو اسحبها هنا',fileHint:'MP3 · M4A · WAV · OGG · FLAC',
  fileSaved:'تُحفظ الملفات في متصفحك على هذا الجهاز، فتجدها عند عودتك.',needHost:'لتشغيل يوتيوب افتح الموقع من رابط استضافة (https) وليس كملف محلي على الجهاز.',
  language:'اللغة',scene:'الخلفية',bodyColor:'لون الجسم',metal:'المعدن',ownPhoto:'صورة من جهازي',removePhoto:'حذف الصورة',autoNext:'تشغيل التالي تلقائياً',clearLib:'إفراغ المكتبة',clear:'مسح الكل',confirmClear:'اضغط مجدداً للتأكيد',
+ landHint:'اسحب الشاشة لأعلى بإصبعك لإخفاء أشرطة سفاري ويكبر الجرامافون. وللشاشة الكاملة دائماً أضف الموقع إلى الشاشة الرئيسية.',
  iosHint:'لملء الشاشة على الآيفون: افتح الموقع في سفاري، ثم زر المشاركة ← «إضافة إلى الشاشة الرئيسية». سيفتح كتطبيق بدون أشرطة المتصفح.',
  cherry:'كرز',walnut:'جوز',oak:'بلوط',ebony:'أبنوس',piano:'أسود بيانو',ivory:'عاجي',forest:'أخضر غابي',navy:'كحلي',burgundy:'عنابي',mint:'نعناعي',mustard:'خردلي',rose:'وردي',
  chrome:'كروم',brass:'نحاسي ذهبي',black:'أسود مطفي',
  lamp:'غرفة دافئة',table:'طاولة خشب',marble:'رخام',velvet:'مخمل',night:'ليل ونجوم',sunset:'غروب',sage:'مريمية',noir:'أسود',photo:'صورتي',
  yt:'يوتيوب',file:'ملف',track:'المقطع',libCount:n=>`المكتبة (${n})`,libEmpty:'المكتبة فارغة. أضف أول أسطوانة.',
  added:n=>n===1?'أُضيفت أسطوانة واحدة':`أُضيفت ${n} أسطوانات`,badLink:'لم أتعرّف على الرابط. تأكد أنه رابط يوتيوب.',importing:'جارٍ جلب قائمة التشغيل…',importFail:'تعذّر جلب قائمة التشغيل.',
- noEmbed:'صاحب هذا الفيديو منع تشغيله خارج يوتيوب، سأنتقل للتالي.',ytErr:'تعذّر تشغيل هذا الفيديو.',ytFail:'تعذّر تحميل مشغّل يوتيوب. تحقق من الاتصال.',
- tapVideo:'اضغط على الفيديو مرة لبدء الصوت',noFiles:'لم أجد ملفات صوتية بين ما اخترت.',fileErr:'تعذّر تشغيل هذا الملف.',bgErr:'تعذّر حفظ الصورة.',
+ noEmbed:'صاحب هذا الفيديو منع تشغيله خارج يوتيوب، سأنتقل للتالي.',ytErr:'تعذّر تشغيل هذا الفيديو.',ytFail:'لم يتجاوب مشغّل يوتيوب، سأفتح المقطع بطريقة بديلة',
+ tapVideo:'اضغط على الفيديو مرة لبدء الصوت',tapVideoPlay:'اضغط زر التشغيل في الفيديو، ثم أغلقه بـ × ويبقى الصوت',ytLoading:'جارٍ تجهيز يوتيوب…',noFiles:'لم أجد ملفات صوتية بين ما اخترت.',fileErr:'تعذّر تشغيل هذا الملف.',bgErr:'تعذّر حفظ الصورة.',
  del:'حذف',up:'لأعلى',down:'لأسفل',
  footNote:'اسحب الذراع إلى أي نقطة على الأسطوانة لتبدأ منها، أو أدِر الأسطوانة بإصبعك للتقديم والترجيع.',kSpace:'بدء/إيقاف',kSeek:'تقديم وترجيع',kTrack:'المقطع التالي/السابق',labelSide:'الوجه أ'},
 en:{nowPlaying:'Now playing',upNext:'Up next',power:'Power',start:'Start',stop:'Stop',volume:'Volume',bass:'Bass',treble:'Treble',crackle:'Crackle',pitch:'Pitch',
  addMusic:'Add music',library:'Library',repeat:'Repeat',shuffle:'Shuffle',prev:'Previous',next:'Next',speed:'Speed',startStop:'Start / Stop',seek:'Position',settings:'Settings',close:'Close',
  cue:'Cue lever',handCue:'Record: turn it by hand to scrub',hideLid:'Hide cover',showLid:'Show cover',showLidSet:'Show the top cover',fullscreen:'Full screen',restArm:'Arm rest: return arm and stop',lampT:'Platter lamp',
  emptyTitle:'Put on a record',emptySub:'Add a YouTube link or an audio file from your device',noNext:'End of record',
- addTitle:'Add music',tabYT:'YouTube link',tabFile:'From my files',ytPh:'Paste a YouTube video or playlist link…',addBtn:'Add to library',
+ addTitle:'Add music',tabYT:'YouTube link',tabFile:'From my files',ytPh:'Paste a YouTube video or playlist link…',addBtn:'Add to library only',
+ browseYT:'Browse YouTube',browseSub:'Pick a video, tap Share → Copy link, then come back here',backHint:'Back from YouTube? If you copied the video link, tap here:',pastePlay:'Paste link and play now',playNow:'Play now',pasteManual:'Long-press the box and choose Paste, then tap Play now.',noLinkClip:'No YouTube link found on the clipboard.',
  ytHint:'Paste several links at once, one per line. Playlist links are imported whole. Only the sound plays.',fileDrop:'Choose audio files or drop them here',fileHint:'MP3 · M4A · WAV · OGG · FLAC',
  fileSaved:'Files are kept in this browser on this device, so they are here when you come back.',needHost:'YouTube needs the site opened from a hosted https link, not as a local file.',
  language:'Language',scene:'Background',bodyColor:'Body colour',metal:'Metal',ownPhoto:'My own photo',removePhoto:'Remove photo',autoNext:'Auto-play next',clearLib:'Empty the library',clear:'Clear all',confirmClear:'Tap again to confirm',
+ landHint:'Swipe up on the screen to hide Safari\'s bars and the turntable grows. For true full screen, add the site to your Home Screen.',
  iosHint:'Full screen on iPhone: open the site in Safari, tap Share → "Add to Home Screen". It opens like an app with no browser bars.',
  cherry:'Cherry',walnut:'Walnut',oak:'Oak',ebony:'Ebony',piano:'Piano black',ivory:'Ivory',forest:'Forest green',navy:'Navy',burgundy:'Burgundy',mint:'Mint',mustard:'Mustard',rose:'Rose',
  chrome:'Chrome',brass:'Brass',black:'Matte black',
  lamp:'Warm room',table:'Wood table',marble:'Marble',velvet:'Velvet',night:'Starry night',sunset:'Sunset',sage:'Sage',noir:'Black',photo:'My photo',
  yt:'YouTube',file:'File',track:'Track',libCount:n=>`Library (${n})`,libEmpty:'Your library is empty. Add your first record.',
  added:n=>n===1?'Added 1 record':`Added ${n} records`,badLink:"That doesn't look like a YouTube link.",importing:'Fetching playlist…',importFail:"Couldn't fetch that playlist.",
- noEmbed:"The owner doesn't allow this video outside YouTube. Skipping.",ytErr:"Couldn't play this video.",ytFail:"Couldn't load the YouTube player. Check your connection.",
- tapVideo:'Tap the video once to start the sound',noFiles:'No audio files found in your selection.',fileErr:"Couldn't play this file.",bgErr:"Couldn't save that photo.",
+ noEmbed:"The owner doesn't allow this video outside YouTube. Skipping.",ytErr:"Couldn't play this video.",ytFail:"The YouTube player didn't respond, opening the video another way",
+ tapVideo:'Tap the video once to start the sound',tapVideoPlay:'Tap play in the video, then close it with × and the sound keeps going',ytLoading:'Getting YouTube ready…',noFiles:'No audio files found in your selection.',fileErr:"Couldn't play this file.",bgErr:"Couldn't save that photo.",
  del:'Delete',up:'Move up',down:'Move down',
  footNote:'Drag the tonearm anywhere on the record to start there, or turn the record with your finger to scrub.',kSpace:'start/stop',kSeek:'seek',kTrack:'next/prev',labelSide:'Side A'}
 };
@@ -583,14 +602,32 @@ function applyRate(){const r=rateWanted();
 let yt=null,ytReady=false,ytApiP=null,ytP=null,waitTimer=null,pendingF=0;
 const ytOK=()=>!!(yt&&ytReady&&typeof yt.playVideo==='function');
 const ytWrap=$('#ytWrap');
-function loadYTApi(){if(ytApiP)return ytApiP;ytApiP=new Promise((res,rej)=>{if(window.YT&&YT.Player)return res();
- const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{prev&&prev();res()};
- const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{ytApiP=null;rej()};document.head.appendChild(s);
- setTimeout(()=>{if(!(window.YT&&YT.Player)){ytApiP=null;rej()}},12000)});return ytApiP}
-function ensureYT(){if(ytP)return ytP;ytP=loadYTApi().then(()=>new Promise(res=>{
- const pv={playsinline:1,controls:0,rel:0,disablekb:1,fs:0,iv_load_policy:3,modestbranding:1};
- if(location.origin&&location.origin!=='null')pv.origin=location.origin;
- yt=new YT.Player('ytFrame',{width:'100%',height:'100%',playerVars:pv,events:{onReady:()=>{ytReady=true;yt.setVolume(Math.round(S.vol*100));res(yt)},onStateChange:onYTState,onError:onYTErr}})})).catch(e=>{ytP=null;throw e});return ytP}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let ytStage='';
+const ytApiOK=()=>!!(window.YT&&typeof YT.Player==='function');
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.async=true;s.onload=()=>res();s.onerror=()=>{s.remove();rej('script')};document.head.appendChild(s)})}
+function waitFor(cond,ms,tag){return new Promise((res,rej)=>{const t0=Date.now();const iv=setInterval(()=>{if(cond()){clearInterval(iv);res()}else if(Date.now()-t0>ms){clearInterval(iv);rej(tag)}},150)})}
+function loadYTApi(){if(ytApiP)return ytApiP;ytApiP=(async()=>{let last='api';
+ for(let a=0;a<2&&!ytApiOK();a++){try{const src=(a%2?'https://www.youtube.com/player_api':'https://www.youtube.com/iframe_api')+(a?'?r='+Date.now():'');await loadScript(src);
+   await waitFor(ytApiOK,12000,'timeout')}catch(e){last=e;await sleep(1000*(a+1))}}
+ if(!ytApiOK())throw last})().catch(e=>{ytApiP=null;throw e});return ytApiP}
+function createPlayer(){return new Promise((res,rej)=>{if(ytOK())return res();
+ try{if(yt){try{yt.destroy()}catch(e){}}yt=null;ytReady=false;$('#ytHost').innerHTML='<div id="ytFrame"></div>';
+  const pv={playsinline:1,controls:0,rel:0,disablekb:1,fs:0,iv_load_policy:3,modestbranding:1};
+  if(location.origin&&location.origin!=='null')pv.origin=location.origin;
+  const tm=setTimeout(()=>rej('player'),15000);
+  yt=new YT.Player('ytFrame',{width:'100%',height:'100%',playerVars:pv,events:{onReady:()=>{clearTimeout(tm);ytReady=true;yt.setVolume(Math.round(S.vol*100));res()},onStateChange:onYTState,onError:onYTErr}})}catch(e){rej('create')}})}
+function ensureYT(){if(ytOK())return Promise.resolve(yt);if(ytP)return ytP;
+ ytP=(async()=>{let last;for(let a=0;a<2;a++){try{await loadYTApi();await createPlayer();ytStage='';return yt}catch(e){last=e;ytStage=String(e);await sleep(1500)}}throw last})().catch(e=>{ytP=null;throw e});return ytP}
+const needYT=()=>S.tracks.some(x=>x.type==='yt');
+addEventListener('online',()=>{if(needYT()&&!ytOK())ensureYT().catch(()=>{})});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&needYT()&&!ytOK())ensureYT().catch(()=>{})});
+function armWaitTap(){if(waitTimer)clearTimeout(waitTimer);waitTimer=setTimeout(()=>{waitTimer=null;try{if(ARM.state==='down'&&kind()==='yt'&&(!ytOK()||yt.getPlayerState()!==1)){ytWrap.dataset.cap=t('tapVideo');ytWrap.classList.add('tap')}}catch(e){}},3000)}
+let directMode=false;
+function clearDirect(){if(!directMode)return;directMode=false;$('#ytHost').innerHTML='<div id="ytFrame"></div>';ytWrap.classList.remove('tap')}
+function directEmbed(tr,start){ytP=null;ytReady=false;yt=null;directMode=true;
+ $('#ytHost').innerHTML=`<iframe src="https://www.youtube.com/embed/${encodeURIComponent(tr.ytId)}?autoplay=1&playsinline=1&rel=0&start=${Math.floor(start||0)}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+ ytWrap.dataset.cap=t('tapVideoPlay');ytWrap.classList.add('tap')}
 function onYTState(e){const tr=cur();if(!tr||tr.type!=='yt')return;
  if(e.data===1){
   if(waitTimer){clearTimeout(waitTimer);waitTimer=null}ytWrap.classList.remove('tap');
@@ -626,7 +663,7 @@ const E={
  play(){ensureAudio();if(kind()==='yt'){if(ytOK()){yt.unMute();yt.setVolume(Math.round(S.vol*100));yt.playVideo()}}
   else{au.muted=false;if(ac&&volGain){volGain.gain.cancelScheduledValues(ac.currentTime);volGain.gain.setTargetAtTime(gainFor(S.vol),ac.currentTime,.04)}au.play().catch(()=>{})}
   applyRate()},
- pause(){if(kind()==='yt'){if(ytOK())yt.pauseVideo()}else au.pause()},
+ pause(){clearDirect();if(kind()==='yt'){if(ytOK())yt.pauseVideo()}else au.pause()},
  seek(s){if(kind()==='yt'){if(ytOK())yt.seekTo(s,true)}else{try{au.currentTime=s}catch(e){}}}};
 function prime(){ensureAudio();
  if(kind()==='yt'){if(ytOK()){yt.mute();yt.playVideo()}}
@@ -640,12 +677,12 @@ function ytThumb(tr){if(tr._yc)return tr._yc;const hi=`https://i.ytimg.com/vi/${
  const im=new Image();im.onload=()=>{if(im.naturalWidth>200){tr._yc=hi;if(tr===cur()){renderNow();mediaMeta()}}};im.src=hi;return tr._yc}
 function coverURL(tr){if(!tr)return'';if(tr.type==='yt')return ytThumb(tr);
  if(tr.cover){if(!tr._cover)try{tr._cover=URL.createObjectURL(tr.cover)}catch(e){}return tr._cover||''}return''}
-function loadCurrent(){const tr=cur();au.pause();if(waitTimer){clearTimeout(waitTimer);waitTimer=null}ytWrap.classList.remove('tap');pendingF=0;
+function loadCurrent(){const tr=cur();au.pause();clearDirect();if(waitTimer){clearTimeout(waitTimer);waitTimer=null}ytWrap.classList.remove('tap');pendingF=0;
  if(!tr){au.removeAttribute('src');if(ytOK())yt.stopVideo();renderAll();mediaMeta();return Promise.resolve()}
  if(tr.type==='file'){if(ytOK())yt.stopVideo();if(curURL)URL.revokeObjectURL(curURL);curURL=URL.createObjectURL(tr.blob);au.src=curURL;au.load();renderAll();mediaMeta();return Promise.resolve()}
  au.removeAttribute('src');au.load();renderAll();mediaMeta();
  if(ytOK()){yt.cueVideoById(tr.ytId);return Promise.resolve()}
- return ensureYT().then(()=>{if(cur()===tr)yt.cueVideoById(tr.ytId)}).catch(()=>toast(t('ytFail')))}
+ return ensureYT().then(()=>{if(cur()===tr&&ARM.state!=='down')yt.cueVideoById(tr.ytId)}).catch(()=>{})}
 
 /* ---------------- Tonearm geometry ---------------- */
 const PV={x:915,y:120},CV={x:430,y:440},L=593,R_OUT=372,R_IN=142,A_MAX=56;
@@ -672,8 +709,12 @@ const isPlaying=()=>ARM.state==='down'||(ARM.state==='moving'&&S.motor);
 function setPower(on){ensureAudio();click();S.power=on;if(!on)stopAll();renderControls();applyCrackle()}
 function needleDown(f){ARM.state='down';setArm(ARM.angle,0);thump();const d=E.dur();
  if(kind()==='yt'&&!(d>0))pendingF=f;
- E.seek(d>0?f*d:0);E.play();applyCrackle();mediaState('playing');renderControls();
- if(kind()==='yt'){if(waitTimer)clearTimeout(waitTimer);waitTimer=setTimeout(()=>{waitTimer=null;try{if(ARM.state==='down'&&ytOK()&&yt.getPlayerState()!==1){ytWrap.dataset.cap=t('tapVideo');ytWrap.classList.add('tap')}}catch(e){}},3000)}}
+ applyCrackle();mediaState('playing');renderControls();
+ if(kind()==='yt'&&!ytOK()){const tr=cur(),my=seq;toast(t('ytLoading'));
+  Promise.race([ensureYT(),sleep(15000).then(()=>{throw 'slow'})]).then(()=>{if(cur()!==tr||ARM.state!=='down'||my!==seq)return;const dd=tr.duration||0;pendingF=dd>0?0:f;yt.loadVideoById({videoId:tr.ytId,startSeconds:dd>0?f*dd:0});yt.unMute();yt.setVolume(Math.round(S.vol*100));armWaitTap()})
+  .catch(e=>{if(cur()!==tr||ARM.state!=='down')return;toast(t('ytFail')+' ('+String(e)+')');directEmbed(tr,(tr.duration||0)*f)});return}
+ E.seek(d>0?f*d:0);E.play();
+ if(kind()==='yt')armWaitTap()}
 async function playFrom(f){const my=++seq;prime();S.motor=true;renderControls();ARM.state='moving';applyCrackle();
  if(ARM.lift<.9&&!await moveArm(ARM.angle,1,220))return;if(my!==seq)return;
  const a=angleForF(f);if(!await moveArm(a,1,clamp(Math.abs(a-ARM.angle)*26,260,900)))return;if(my!==seq)return;
@@ -698,7 +739,7 @@ function cue(){ensureAudio();
 function changeTrack(i,play){ensureAudio();const my=++seq;if(ARM.state==='down')E.pause();
  S.idx=i;S.pos=0;store.set('idx',i);const p=loadCurrent();
  if(play){S.power=true;S.motor=true;prime();ARM.state='moving';applyCrackle();renderControls();
-  (async()=>{await p;if(my!==seq)return;if(ARM.lift<.9&&!await moveArm(ARM.angle,1,200))return;if(my!==seq)return;
+  (async()=>{await Promise.race([p,sleep(900)]);if(my!==seq)return;if(ARM.lift<.9&&!await moveArm(ARM.angle,1,200))return;if(my!==seq)return;
    if(!await moveArm(A_OUT,1,650))return;if(my!==seq)return;if(!await moveArm(A_OUT,0,420))return;if(my!==seq)return;needleDown(0)})()}
  else if(ARM.state!=='rest'){ARM.state='lifted';moveArm(A_OUT,1,400)}
  renderControls()}
@@ -844,16 +885,17 @@ async function setPhoto(file){try{const blob=file.slice(0,file.size,file.type);c
 const player=$('#player');
 function fit(){const vw=window.innerWidth,vh=window.innerHeight;const land=vw>vh*1.08;
  R.classList.toggle('land',land);R.classList.toggle('nolid',!!S.nolid);const f=land||!!S.nolid;R.classList.toggle('fit',f);
- if(!f){player.style.removeProperty('--s');return}
- const cs=getComputedStyle($('#safe'));const px=Math.max(10,parseFloat(cs.paddingLeft)||0,parseFloat(cs.paddingRight)||0)*2,py=Math.max(10,parseFloat(cs.paddingTop)||0,parseFloat(cs.paddingBottom)||0)*2;
- const w=player.offsetWidth,h=player.offsetHeight;player.style.setProperty('--s',Math.min((vw-px)/w,(vh-py)/h,1.6).toFixed(4))}
+ if(!f){['--s','--cx','--cy'].forEach(k=>player.style.removeProperty(k));return}
+ const cs=getComputedStyle($('#safe')),g=k=>parseFloat(cs[k])||0;const m=6,l=Math.max(m,g('paddingLeft')),r=Math.max(m,g('paddingRight')),tp=Math.max(m,g('paddingTop')),bt=Math.max(m,g('paddingBottom'));
+ const aw=vw-l-r,ah=vh-tp-bt,w=player.offsetWidth,h=player.offsetHeight;
+ player.style.setProperty('--s',Math.min(aw/w,ah/h,1.6).toFixed(4));player.style.setProperty('--cx',(l+aw/2)+'px');player.style.setProperty('--cy',(tp+ah/2)+'px');
+ if(land&&isIOS&&!navigator.standalone&&!fit.hinted&&ah<360){fit.hinted=1;setTimeout(()=>toast(t('landHint')),900)}}
 let fitT=null;const refit=()=>{fit();clearTimeout(fitT);fitT=setTimeout(fit,250)};
 addEventListener('resize',refit);addEventListener('orientationchange',refit);if(window.visualViewport)visualViewport.addEventListener('resize',refit);
 function setLid(show){S.nolid=!show;store.set('nolid',S.nolid);player.classList.remove('fade');void player.offsetWidth;player.classList.add('fade');fit();renderControls()}
 const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
 function toggleFull(){try{if(fsEl())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else{const r=R.requestFullscreen||R.webkitRequestFullscreen;r&&r.call(R).catch?.(()=>{})}}catch(e){}}
 $('#pFull').hidden=!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
-const isIOS=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 $('#iosHint').hidden=!(isIOS&&!navigator.standalone);
 
 /* ---------------- i18n apply ---------------- */
@@ -882,11 +924,12 @@ $$('.knob').forEach(knob);
 /* ---------------- Adding music ---------------- */
 const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 function addYT(id){const tr={id:newId('y'),type:'yt',ytId:id,title:'YouTube · '+id,artist:'',duration:0,order:S.tracks.length};S.tracks.push(tr);DB.put(tr);fetchTitle(tr);return tr}
-async function addLinks(text){const parts=text.split(/[\s,]+/).filter(Boolean);let added=0,bad=0;const btn=$('#ytAdd');btn.disabled=true;
+async function addLinks(text,play){const parts=text.split(/[\s,]+/).filter(Boolean);let added=0,bad=0;const first=S.tracks.length;const btn=$('#ytAdd');btn.disabled=true;let started=false;
+ const go=()=>{if(play&&!started&&S.tracks.length>first){started=true;closeSheets();changeTrack(first,true)}};
  for(const p of parts){const r=parseYT(p);if(!r){bad++;continue}
-  if(r.v){addYT(r.v);added++}
-  else if(r.list){toast(t('importing'));const ids=await importPlaylist(r.list).catch(()=>[]);if(!ids.length)toast(t('importFail'));ids.forEach(id=>{addYT(id);added++})}}
- btn.disabled=false;afterAdd(added);if(bad&&!added)toast(t('badLink'));if(added){$('#ytIn').value='';ensureYT().catch(()=>toast(t('ytFail')))}}
+  if(r.v){addYT(r.v);added++;go()}
+  else if(r.list){toast(t('importing'));const ids=await importPlaylist(r.list).catch(()=>[]);if(!ids.length)toast(t('importFail'));ids.forEach(id=>{addYT(id);added++});go()}}
+ btn.disabled=false;afterAdd(added,started);if(bad&&!added)toast(t('badLink'));if(added){$('#ytIn').value='';ensureYT().catch(()=>{})}}
 function syncsafe(b,o){return(b[o]&127)<<21|(b[o+1]&127)<<14|(b[o+2]&127)<<7|(b[o+3]&127)}
 function be(b,o,n){let v=0;for(let i=0;i<n;i++)v=v*256+b[o+i];return v}
 function dec(u,enc){const strip=s=>s.replace(/\0+$/g,'').replace(/\0/g,' ').trim();
@@ -909,7 +952,7 @@ async function addFiles(list){const files=[...list].filter(f=>/^audio\//.test(f.
  for(const f of files){const tg=await readTags(f);const tr={id:newId('f'),type:'file',blob:f,title:tg.title||f.name.replace(/\.[^.]+$/,''),artist:tg.artist||'',album:tg.album||'',cover:tg.cover||null,duration:0,order:S.tracks.length};
   S.tracks.push(tr);DB.put(tr);probe(tr)}
  afterAdd(files.length)}
-function afterAdd(n){if(!n)return;toast(t('added',n));if(!cur()){S.idx=S.tracks.length-n;store.set('idx',S.idx);loadCurrent()}renderAll();closeSheets()}
+function afterAdd(n,playing){if(!n)return;toast(t('added',n));if(playing){awaitYT=false;$('#ytBack').hidden=true;renderAll();return}if(!cur()){S.idx=S.tracks.length-n;store.set('idx',S.idx);loadCurrent()}renderAll();closeSheets()}
 
 /* ---------------- Sheets & toast ---------------- */
 let lastFocus=null;
@@ -956,8 +999,20 @@ $('#sAuto').addEventListener('click',()=>{S.autoNext=!S.autoNext;store.set('auto
 $('#sClear').addEventListener('click',e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm=1;b.textContent=t('confirmClear');return}
  stopAll();S.tracks.forEach(tr=>tr._cover&&URL.revokeObjectURL(tr._cover));S.tracks=[];S.idx=-1;S.pos=0;store.set('idx',-1);DB.clear();loadCurrent();closeSheets()});
 $$('.tab').forEach(b=>b.addEventListener('click',()=>{$$('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));$$('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==b.dataset.tab)}));
-$('#ytAdd').addEventListener('click',()=>{const v=$('#ytIn').value.trim();if(v)addLinks(v);else $('#ytIn').focus()});
-$('#ytIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#ytAdd').click()}});
+$('#ytAdd').addEventListener('click',()=>{const v=$('#ytIn').value.trim();if(v)addLinks(v,false);else $('#ytIn').focus()});
+$('#ytPlay').addEventListener('click',()=>{ensureAudio();const v=$('#ytIn').value.trim();if(v)addLinks(v,true);else $('#ytIn').focus()});
+$('#ytIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#ytPlay').click()}});
+$('#ytIn').addEventListener('paste',()=>setTimeout(()=>{if(parseYT(($('#ytIn').value.trim().split(/\s+/)[0])||'')){const b=$('#ytPlay');b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse')}},50));
+let awaitYT=false;
+$('#ytX').addEventListener('click',()=>ytWrap.classList.remove('tap'));
+const goYT=()=>{awaitYT=true;ensureAudio();ensureYT().catch(()=>{})};
+$('#ytBrowse').addEventListener('click',goYT);$('#pYT').addEventListener('click',goYT);
+const backFromYT=()=>{if(!awaitYT||document.visibilityState!=='visible')return;if($('#shAdd').hidden)openSheet('shAdd');$$('.tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.tab==='yt'));$$('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!=='yt');$('#ytBack').hidden=false};
+document.addEventListener('visibilitychange',backFromYT);addEventListener('focus',()=>setTimeout(backFromYT,150));
+$('#ytPastePlay').addEventListener('click',async()=>{ensureAudio();let txt='';try{txt=await navigator.clipboard.readText()}catch(e){}
+ const link=(txt||'').trim().split(/\s+/).find(w=>parseYT(w));
+ if(!link){$('#ytIn').focus();toast(t(txt?'noLinkClip':'pasteManual'));return}
+ $('#ytIn').value=link;addLinks(link,true)});
 $('#fileIn').addEventListener('change',e=>{if(e.target.files.length)addFiles(e.target.files);e.target.value=''});
 const drop=$('#drop');['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
 ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,()=>drop.classList.remove('over')));
