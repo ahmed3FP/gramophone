@@ -152,7 +152,7 @@ background:conic-gradient(from 215deg,transparent 0deg,rgba(255,255,255,.16) 22d
 /* ---------- Radio skin ---------- */
 .rface{display:none;position:absolute;inset:0}
 html.radio .rface{display:block}
-html.radio .spin,html.radio .sheen,html.radio .spindle,html.radio #armsvg{display:none}
+html.radio .spin,html.radio .sheen,html.radio .spindle,html.radio #armsvg,html.tv .spin,html.tv .sheen,html.tv .spindle,html.tv #armsvg{display:none}
 .rface>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #grille{clip-path:url(#clipArch)}html.land #grille{clip-path:url(#clipRect)}
 .gfA{display:inline}.gfR{display:none}html.land .gfA{display:none}html.land .gfR{display:inline}
@@ -172,16 +172,68 @@ html[lang=en] .ct{font-size:16px}
 .tune .trot{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(#1b120c 0 5deg,#45331f 5deg 10deg);box-shadow:0 6px 12px rgba(0,0,0,.6),0 0 0 2px rgba(0,0,0,.5)}
 .tune .trot::before{content:"";position:absolute;inset:15%;border-radius:50%;background:repeating-radial-gradient(circle,rgba(255,255,255,0) 0 1.5px,rgba(0,0,0,.05) 2px 2.5px),conic-gradient(from 20deg,var(--m2),var(--m4) 15%,var(--m1) 32%,var(--m3) 50%,var(--m1) 68%,var(--m4) 84%,var(--m2));box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 4px rgba(0,0,0,.5)}
 .tune .trot::after{content:"";position:absolute;left:calc(50% - 2px);top:18%;width:4px;height:24%;border-radius:2px;background:var(--mink)}
-html.radio .lid{margin-bottom:14px;border-radius:14px}
-html.radio .lid .hinge{display:none}
+html.radio .lid,html.tv .lid{margin-bottom:14px;border-radius:14px}
+html.radio .lid .hinge,html.tv .lid .hinge{display:none}
 html.radio .plinth{margin-top:0}
 html.radio:not(.land) .plinth{border-radius:50% 50% 26px 26px/14% 14% 26px 26px;padding-top:44px}
 html.radio.nolid:not(.land) .plinth{padding-top:66px}
 html.radio.nolid:not(.land) .plate{margin-inline:28px}
-html.radio.land .player{gap:14px}
+html.radio.land .player,html.tv.land .player{gap:14px}
 html.radio.land .lid{margin:0;border-radius:16px}
 html.radio.land .plinth{border-radius:22px}
-.ic-rec{display:none}html.radio .ic-rec{display:inline}html.radio .ic-rad{display:none}
+.ic-rec,.ic-tv{display:none}html.radio .ic-rad,html.tv .ic-rad{display:none}html.radio .ic-tv{display:inline}html.tv .ic-rec{display:inline}
+
+/* ---------- TV skin ---------- */
+.tface{display:none;position:absolute;inset:0}
+html.tv .tface{display:block}
+.tface>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+html.tv .player{display:flow-root}html.tv.land .player{display:flex}
+html.tv .plinth{margin-top:84px;border-radius:26px}
+html.tv.nolid .plinth,html.tv.land .plinth{margin-top:84px;border-radius:26px}
+html.tv.nolid .plinth{padding-top:16px}
+html.tv.land .lid{margin:84px 0 0;border-radius:16px}
+.ant{display:none;position:absolute;left:50%;top:-86px;width:240px;height:92px;transform:translateX(-50%);overflow:visible;cursor:pointer}
+html.tv .ant{display:block}
+.ant.wig{animation:wig .6s ease-in-out}@keyframes wig{25%{transform:translateX(-50%) rotate(-4deg)}75%{transform:translateX(-50%) rotate(4deg)}}
+.tvscreen{position:absolute;left:5.6%;top:7.27%;width:68.8%;height:60.45%;border-radius:8.1%/10.5%;overflow:hidden;background:#0b0d0c;box-shadow:inset 0 0 30px rgba(0,0,0,.9)}
+.tvpic{position:absolute;inset:0;will-change:transform}
+.tvpic video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:none}
+.tvscreen.vid .tvpic video{display:block}
+.tvcard{position:absolute;inset:0;background-position:center;background-size:cover;display:none}
+.tvscreen.card .tvcard{display:block}
+.tvcard.bars{background:radial-gradient(circle at 50% 46%,transparent 0 21%,#111 21.5% 23%,transparent 23.5%),linear-gradient(90deg,#c8c8c8 0 14.3%,#c8c800 0 28.6%,#00c8c8 0 42.9%,#00c800 0 57.2%,#c800c8 0 71.5%,#c80000 0 85.8%,#0000c8 0) top/100% 72% no-repeat,linear-gradient(90deg,#0000c8 0 14.3%,#111 0 28.6%,#c800c8 0 42.9%,#111 0 57.2%,#00c8c8 0 71.5%,#111 0 85.8%,#c8c8c8 0) bottom/100% 28% no-repeat}
+.tvcard b{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font:700 clamp(14px,4vw,22px)/1 var(--fs);color:#fff;background:#111;padding:6px 12px;border-radius:4px;white-space:nowrap}
+.tvcard.bars b{display:block}.tvcard b{display:none}
+.tvscreen.off .tvpic{opacity:0}
+.chk{position:absolute;left:89%;top:19.32%;width:14%;aspect-ratio:1;transform:translate(-50%,-50%);border:0;padding:0;border-radius:50%;background:none}
+.chk .crot{position:absolute;inset:0;border-radius:50%;transition:transform .25s cubic-bezier(.3,1.4,.5,1);background:repeating-conic-gradient(#1b120c 0 6deg,#3d2c1c 6deg 12deg);box-shadow:0 6px 12px rgba(0,0,0,.6),0 0 0 2px rgba(0,0,0,.5)}
+.chk .crot::before{content:"";position:absolute;inset:14%;border-radius:50%;background:conic-gradient(from 20deg,var(--m2),var(--m4) 15%,var(--m1) 32%,var(--m3) 50%,var(--m1) 68%,var(--m4) 84%,var(--m2));box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.chk .crot::after{content:"";position:absolute;left:calc(50% - 3px);top:6%;width:6px;height:30%;border-radius:3px;background:#b8201a}
+.tface .knob{position:absolute;left:89%;top:42.05%;width:11%;height:auto;aspect-ratio:1;transform:translate(-50%,-50%);padding:0}
+.tface .knob .cap{inset:6%}
+.tvl{font:600 22px var(--fa);fill:var(--lbl);text-anchor:middle;transition:fill .2s}
+.tvl.on{fill:var(--led)}
+#tvLamp{fill:#3a1410;transition:fill .3s}html.rlit #tvLamp{fill:#ff4a2a;filter:drop-shadow(0 0 6px #ff3a1a)}
+#tvFx{position:fixed;z-index:6;pointer-events:none;overflow:hidden;display:none;left:0;top:0;width:0;height:0}
+html.tv #tvFx{display:block}
+#tvFx>*{position:absolute;inset:0}
+#tvNoise{width:100%;height:100%;image-rendering:pixelated;opacity:0;mix-blend-mode:screen}
+.scan{background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px)}
+.roll{top:-30%!important;height:30%;bottom:auto!important;background:linear-gradient(180deg,transparent,rgba(255,255,255,.05) 50%,transparent);animation:roll 7s linear infinite}
+@keyframes roll{to{transform:translateY(440%)}}
+.vig{background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.65) 100%)}
+.glass{background:radial-gradient(ellipse 60% 40% at 28% 18%,rgba(255,255,255,.16),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.06),transparent 40%)}
+.flick{background:#fff;opacity:0}
+.tear{display:none;background:linear-gradient(180deg,transparent,rgba(255,255,255,.18) 30%,rgba(255,255,255,.05) 70%,transparent);bottom:auto!important;height:12%}
+.flash{background:#fff;opacity:0}
+.shut{background:#000;opacity:0}
+.pon .flash{animation:pon .7s ease-out}@keyframes pon{0%{opacity:1;clip-path:inset(49.5% 0 49.5% 0)}40%{opacity:1;clip-path:inset(20% 0 20% 0)}100%{opacity:0;clip-path:inset(0)}}
+.poff .shut{animation:poff .9s ease-in forwards}@keyframes poff{0%{opacity:0}30%{opacity:1;clip-path:inset(0 0 0 0)}100%{opacity:1}}
+.poff .flash{animation:poffl .9s ease-in}@keyframes poffl{0%{opacity:0}25%{opacity:1;clip-path:inset(49% 0 49% 0)}60%{opacity:1;clip-path:inset(49.5% 45% 49.5% 45%)}100%{opacity:0;clip-path:inset(49.5% 49.5% 49.5% 49.5%)}}
+html.tv #ytWrap{z-index:5;transform:none;background:#000;overflow:hidden}
+html.tv #ytWrap.tvhide{opacity:0}
+html.tv #ytWrap.tap{box-shadow:0 0 0 3px var(--accent)}
+#ytHost{will-change:transform}
 
 /* ---------- Controls ---------- */
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
@@ -347,7 +399,7 @@ background:#f3eadf;color:#1d1814;padding:11px 16px;border-radius:12px;font-size:
       <div class="lang" role="group" aria-label="Language">
         <button data-lang="ar" lang="ar">ع</button><button data-lang="en" lang="en">EN</button>
       </div>
-      <button class="icon-btn" id="bSkin" data-ta="switchSkin"><svg class="ic-rad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="9" cy="13.5" r="3.2"/><path d="M15 11h3M15 14h3M7 7l9-4"/></svg><svg class="ic-rec" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r=".6" fill="currentColor"/></svg></button>
+      <button class="icon-btn" id="bSkin" data-ta="switchSkin"><svg class="ic-tv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="3"/><rect x="6" y="10" width="9" height="7" rx="1.5"/><path d="M8 3l4 4 4-4M18 11v.01M18 14v.01"/></svg><svg class="ic-rad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="9" cy="13.5" r="3.2"/><path d="M15 11h3M15 14h3M7 7l9-4"/></svg><svg class="ic-rec" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r=".6" fill="currentColor"/></svg></button>
       <button class="icon-btn" id="bHide" data-ta="hideLid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h16v6H4z"/><path d="M8 9l4-4 4 4"/></svg></button>
       <button class="icon-btn" id="bSet" data-ta="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
@@ -372,10 +424,11 @@ background:#f3eadf;color:#1d1814;padding:11px 16px;border-radius:12px;font-size:
   </section>
 
   <section class="plinth" id="plinth">
+    <svg class="ant" id="ant" viewBox="0 0 240 92" role="button" tabindex="0"><path d="M120 80L26 8" stroke="url(#antG)" stroke-width="5" stroke-linecap="round"/><path d="M120 80L214 14" stroke="url(#antG)" stroke-width="5" stroke-linecap="round"/><circle cx="26" cy="8" r="7" fill="#d9dadc"/><circle cx="214" cy="14" r="7" fill="#d9dadc"/><ellipse cx="120" cy="84" rx="40" ry="14" fill="#1c1410"/><ellipse cx="120" cy="80" rx="30" ry="10" fill="#3a2a1e"/><defs><linearGradient id="antG"><stop offset="0" stop-color="#9a9da2"/><stop offset=".5" stop-color="#f3f4f5"/><stop offset="1" stop-color="#8a8d92"/></linearGradient></defs></svg>
     <div class="plate" id="plate">
       <button class="pbtn" id="pLid" data-ta="showLid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v6H4z"/><path d="M8 15l4 4 4-4"/></svg></button>
       <div class="ptitle"><b id="plTitle"></b><small id="plSub"></small></div>
-      <button class="pbtn" id="pSkin" data-ta="switchSkin"><svg class="ic-rad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="9" cy="13.5" r="3.2"/><path d="M15 11h3M15 14h3M7 7l9-4"/></svg><svg class="ic-rec" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r=".6" fill="currentColor"/></svg></button>
+      <button class="pbtn" id="pSkin" data-ta="switchSkin"><svg class="ic-tv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="3"/><rect x="6" y="10" width="9" height="7" rx="1.5"/><path d="M8 3l4 4 4-4M18 11v.01M18 14v.01"/></svg><svg class="ic-rad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="9" cy="13.5" r="3.2"/><path d="M15 11h3M15 14h3M7 7l9-4"/></svg><svg class="ic-rec" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r=".6" fill="currentColor"/></svg></button>
       <a class="pbtn" id="pYT" href="https://m.youtube.com/?app=m&amp;persist_app=1" target="_blank" rel="noopener" data-ta="browseYT"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg></a>
       <button class="pbtn" id="pFull" data-ta="fullscreen" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       <button class="pbtn" id="pSet" data-ta="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
@@ -429,6 +482,30 @@ background:#f3eadf;color:#1d1814;padding:11px 16px;border-radius:12px;font-size:
           <circle cx="870" cy="598" r="10" fill="#111"/>
         </svg>
         <div class="tune" id="tune" role="slider" tabindex="0" data-ta="tuneT"><div class="trot" id="trot"></div></div>
+      </div>
+      <div class="tface" id="tface">
+        <svg id="tsvg" viewBox="0 0 1000 880">
+          <defs>
+            <linearGradient id="tH" x1="0" x2="1" y1="0" y2="1"><stop offset="0" style="stop-color:var(--m4)"/><stop offset=".35" style="stop-color:var(--m2)"/><stop offset=".7" style="stop-color:var(--m3)"/><stop offset="1" style="stop-color:var(--m0)"/></linearGradient>
+            <pattern id="tCloth" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#9c8358"/><path d="M0 0L8 8M8 0L0 8" stroke="#6b5434" stroke-width="1.2" opacity=".6"/></pattern>
+          </defs>
+          <rect x="30" y="40" width="740" height="580" rx="78" fill="url(#tH)" stroke="rgba(0,0,0,.5)" stroke-width="3"/>
+          <rect x="44" y="52" width="712" height="556" rx="68" fill="#050605"/>
+          <circle cx="890" cy="170" r="88" fill="rgba(0,0,0,.35)"/>
+          <text class="tvl" id="tvl0" x="818" y="80"></text><text class="tvl" id="tvl1" x="890" y="56"></text><text class="tvl" id="tvl2" x="962" y="80"></text>
+          <circle cx="890" cy="370" r="64" fill="rgba(0,0,0,.3)"/>
+          <text class="tvl" id="tvlB" x="890" y="462"></text>
+          <rect x="815" y="492" width="150" height="330" rx="18" fill="url(#tCloth)" stroke="rgba(0,0,0,.45)" stroke-width="4"/>
+          <g fill="rgba(0,0,0,.35)"><rect x="815" y="510" width="150" height="6"/><rect x="815" y="538" width="150" height="6"/><rect x="815" y="566" width="150" height="6"/><rect x="815" y="594" width="150" height="6"/><rect x="815" y="622" width="150" height="6"/><rect x="815" y="650" width="150" height="6"/><rect x="815" y="678" width="150" height="6"/><rect x="815" y="706" width="150" height="6"/><rect x="815" y="734" width="150" height="6"/><rect x="815" y="762" width="150" height="6"/><rect x="815" y="790" width="150" height="6"/></g>
+          <rect x="30" y="652" width="760" height="170" rx="24" fill="url(#tCloth)" stroke="rgba(0,0,0,.45)" stroke-width="4"/>
+          <g fill="rgba(0,0,0,.32)"><rect x="50" y="660" width="8" height="154"/><rect x="74" y="660" width="8" height="154"/><rect x="98" y="660" width="8" height="154"/><rect x="122" y="660" width="8" height="154"/><rect x="146" y="660" width="8" height="154"/><rect x="170" y="660" width="8" height="154"/><rect x="194" y="660" width="8" height="154"/><rect x="218" y="660" width="8" height="154"/><rect x="242" y="660" width="8" height="154"/><rect x="266" y="660" width="8" height="154"/><rect x="290" y="660" width="8" height="154"/><rect x="314" y="660" width="8" height="154"/><rect x="338" y="660" width="8" height="154"/><rect x="362" y="660" width="8" height="154"/><rect x="386" y="660" width="8" height="154"/><rect x="410" y="660" width="8" height="154"/><rect x="434" y="660" width="8" height="154"/><rect x="458" y="660" width="8" height="154"/><rect x="482" y="660" width="8" height="154"/><rect x="506" y="660" width="8" height="154"/><rect x="530" y="660" width="8" height="154"/><rect x="554" y="660" width="8" height="154"/><rect x="578" y="660" width="8" height="154"/><rect x="602" y="660" width="8" height="154"/><rect x="626" y="660" width="8" height="154"/><rect x="650" y="660" width="8" height="154"/><rect x="674" y="660" width="8" height="154"/><rect x="698" y="660" width="8" height="154"/><rect x="722" y="660" width="8" height="154"/><rect x="746" y="660" width="8" height="154"/><rect x="770" y="660" width="8" height="154"/></g>
+          <rect x="300" y="708" width="220" height="58" rx="29" fill="url(#tH)" stroke="rgba(0,0,0,.45)" stroke-width="2"/>
+          <text id="tBrand" x="410" y="748" style="font:700 30px var(--fs);fill:var(--mink);text-anchor:middle"></text>
+          <circle cx="92" cy="737" r="14" fill="#1a0c0a" stroke="rgba(0,0,0,.6)" stroke-width="3"/><circle id="tvLamp" cx="92" cy="737" r="9"/>
+        </svg>
+        <div class="tvscreen off" id="tvScreen"><div class="tvpic" id="tvPic"><video id="au" preload="auto" playsinline webkit-playsinline></video><div class="tvcard bars" id="tvCard"><b id="tvCardT"></b></div></div></div>
+        <button class="chk" id="chk"><span class="crot" id="crot"></span></button>
+        <div class="knob" id="kTvb" data-k="tvb"><div class="cap"></div></div>
       </div>
       <svg class="armsvg" id="armsvg" viewBox="0 0 1000 880">
         <defs>
@@ -535,7 +612,7 @@ background:#f3eadf;color:#1d1814;padding:11px 16px;border-radius:12px;font-size:
     <p class="warn" id="hostWarn" hidden data-t="needHost"></p>
   </div>
   <div data-pane="file" hidden>
-    <label class="drop" id="drop"><input type="file" id="fileIn" multiple accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.oga,.opus,.flac,.webm"><b data-t="fileDrop"></b><small data-t="fileHint"></small></label>
+    <label class="drop" id="drop"><input type="file" id="fileIn" multiple accept="audio/*,video/*,.mp3,.m4a,.aac,.wav,.ogg,.oga,.opus,.flac,.webm,.mp4,.mov,.m4v"><b data-t="fileDrop"></b><small data-t="fileHint"></small></label>
     <p class="hint" data-t="fileSaved"></p>
   </div>
 </section>
@@ -548,7 +625,7 @@ background:#f3eadf;color:#1d1814;padding:11px 16px;border-radius:12px;font-size:
 
 <section class="sheet" id="shSet" hidden role="dialog" aria-modal="true" aria-labelledby="hSet">
   <header><h2 id="hSet" data-t="settings"></h2><button class="icon-btn" data-close data-ta="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
-  <div class="set"><span data-t="skin"></span><div class="seg"><button data-skin="gramo" data-t="gramo"></button><button data-skin="radio" data-t="radio"></button></div></div>
+  <div class="set"><span data-t="skin"></span><div class="seg"><button data-skin="gramo" data-t="gramo"></button><button data-skin="radio" data-t="radio"></button><button data-skin="tv" data-t="tv"></button></div></div>
   <div class="set"><span data-t="language"></span><div class="seg"><button data-lang="ar" lang="ar">العربية</button><button data-lang="en" lang="en">English</button></div></div>
   <div class="set"><span data-t="showLidSet"></span><button class="switch" id="sLid" role="switch" aria-checked="true" data-ta="showLidSet"></button></div>
   <div class="setb"><div class="seth"><span data-t="scene"></span><b id="scnName"></b></div><div class="sw scn" id="swScn"></div>
@@ -561,7 +638,7 @@ background:#f3eadf;color:#1d1814;padding:11px 16px;border-radius:12px;font-size:
 </section>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<audio id="au" preload="auto" playsinline></audio>
+<div id="tvFx"><canvas id="tvNoise" width="160" height="120"></canvas><div class="scan"></div><div class="roll"></div><div class="tear" id="tvTear"></div><div class="flick" id="tvFlick"></div><div class="vig"></div><div class="glass"></div><div class="flash"></div><div class="shut"></div></div>
 
 <script>
 {
@@ -575,14 +652,15 @@ const store={get(k,d){try{const v=localStorage.getItem('gph.'+k);return v==null?
 
 /* ---------------- i18n ---------------- */
 const T={
-ar:{skin:'شكل المشغّل',gramo:'جرامافون',radio:'راديو قديم',switchSkin:'تبديل الجرامافون والراديو',static:'تشويش',brand:'الأثير',tuneT:'مقبض الضبط: أدره للتقديم والترجيع',dialT:'مؤشر الموجة',cities:['القاهرة','بغداد','دمشق','بيروت','مسقط','تونس'],footRadio:'اسحب مؤشر الموجة الأحمر أو أدر مقبض الضبط للتقديم والترجيع.',
+ar:{tv:'تلفزيون قديم',glitch:'تشويش الصورة',tvf:['أ/ب','باهت','ملوّن'],tvfName:['أبيض وأسود','ألوان باهتة','ألوان طبيعية'],chT:'مقبض القنوات: يبدّل فلتر الصورة',bright:'السطوع',antT:'الهوائي: تشغيل/إيقاف تشويش الصورة',footTV:'أدر مقبض القنوات لتبديل الأبيض والأسود والألوان الباهتة والطبيعية، واضغط الهوائي لتشغيل التشويش أو إيقافه.',noVideo:'هذا الملف صوتي فقط، تظهر صورته على الشاشة',
+ skin:'شكل المشغّل',gramo:'جرامافون',radio:'راديو قديم',switchSkin:'تبديل شكل المشغّل',static:'تشويش',brand:'الأثير',tuneT:'مقبض الضبط: أدره للتقديم والترجيع',dialT:'مؤشر الموجة',cities:['القاهرة','بغداد','دمشق','بيروت','مسقط','تونس'],footRadio:'اسحب مؤشر الموجة الأحمر أو أدر مقبض الضبط للتقديم والترجيع.',
  nowPlaying:'يُعزف الآن',upNext:'التالي',power:'تشغيل',start:'بدء',stop:'إيقاف',volume:'الصوت',bass:'الجهير',treble:'الحدّة',crackle:'خشخشة',pitch:'السرعة',
  addMusic:'أضف موسيقى',library:'مكتبتي',repeat:'تكرار',shuffle:'عشوائي',prev:'السابق',next:'التالي',speed:'سرعة الدوران',startStop:'بدء / إيقاف',seek:'موضع التشغيل',settings:'الإعدادات',close:'إغلاق',
  cue:'رفع/إنزال الإبرة',handCue:'الأسطوانة: أدِرها بيدك للتقديم والترجيع',hideLid:'إخفاء الغطاء',showLid:'إظهار الغطاء',showLidSet:'إظهار الغطاء العلوي',fullscreen:'ملء الشاشة',restArm:'مسند الذراع: إرجاع الذراع وإيقاف',lampT:'مصباح الصحن',
  emptyTitle:'ضع أسطوانة',emptySub:'أضف رابط يوتيوب أو ملفاً صوتياً من جهازك',noNext:'نهاية الأسطوانة',
  addTitle:'أضف موسيقى',tabYT:'رابط يوتيوب',tabFile:'من ملفاتي',ytPh:'الصق رابط فيديو أو قائمة تشغيل من يوتيوب…',addBtn:'أضف للمكتبة فقط',
  browseYT:'تصفّح يوتيوب',browseSub:'اختر المقطع، ثم «مشاركة» ← «نسخ الرابط» وارجع هنا',backHint:'رجعت من يوتيوب؟ إذا نسخت رابط المقطع اضغط هنا:',pastePlay:'الصق الرابط وشغّل الآن',playNow:'شغّل الآن',pasteManual:'اضغط مطولاً في المربع واختر «لصق»، ثم «شغّل الآن».',noLinkClip:'لم أجد رابط يوتيوب منسوخاً.',
- ytHint:'يمكنك لصق عدة روابط مرة واحدة، كل رابط في سطر. روابط قوائم التشغيل تُضاف كاملة. يُشغَّل الصوت فقط.',fileDrop:'اختر ملفات صوتية أو اسحبها هنا',fileHint:'MP3 · M4A · WAV · OGG · FLAC',
+ ytHint:'يمكنك لصق عدة روابط مرة واحدة، كل رابط في سطر. روابط قوائم التشغيل تُضاف كاملة. يُشغَّل الصوت فقط.',fileDrop:'اختر ملفات صوت أو فيديو أو اسحبها هنا',fileHint:'MP3 · M4A · WAV · FLAC · فيديو MP4 · MOV',
  fileSaved:'تُحفظ الملفات في متصفحك على هذا الجهاز، فتجدها عند عودتك.',needHost:'لتشغيل يوتيوب افتح الموقع من رابط استضافة (https) وليس كملف محلي على الجهاز.',
  language:'اللغة',scene:'الخلفية',bodyColor:'لون الجسم',metal:'المعدن',ownPhoto:'صورة من جهازي',removePhoto:'حذف الصورة',autoNext:'تشغيل التالي تلقائياً',clearLib:'إفراغ المكتبة',clear:'مسح الكل',confirmClear:'اضغط مجدداً للتأكيد',
  landHint:'اسحب الشاشة لأعلى بإصبعك لإخفاء أشرطة سفاري ويكبر الجرامافون. وللشاشة الكاملة دائماً أضف الموقع إلى الشاشة الرئيسية.',
@@ -596,14 +674,15 @@ ar:{skin:'شكل المشغّل',gramo:'جرامافون',radio:'راديو قد
  tapVideo:'اضغط على الفيديو مرة لبدء الصوت',tapVideoPlay:'اضغط زر التشغيل في الفيديو، ثم أغلقه بـ × ويبقى الصوت',ytLoading:'جارٍ تجهيز يوتيوب…',noFiles:'لم أجد ملفات صوتية بين ما اخترت.',fileErr:'تعذّر تشغيل هذا الملف.',bgErr:'تعذّر حفظ الصورة.',
  del:'حذف',up:'لأعلى',down:'لأسفل',
  footNote:'اسحب الذراع إلى أي نقطة على الأسطوانة لتبدأ منها، أو أدِر الأسطوانة بإصبعك للتقديم والترجيع.',kSpace:'بدء/إيقاف',kSeek:'تقديم وترجيع',kTrack:'المقطع التالي/السابق',labelSide:'الوجه أ'},
-en:{skin:'Player style',gramo:'Gramophone',radio:'Old radio',switchSkin:'Switch gramophone / radio',static:'Static',brand:'ETHER',tuneT:'Tuning knob: turn it to scrub',dialT:'Dial pointer',cities:['Cairo','Baghdad','Damascus','Beirut','Muscat','Tunis'],footRadio:'Drag the red dial pointer or turn the tuning knob to scrub.',
+en:{tv:'Old TV',glitch:'Glitches',tvf:['B/W','FADED','COLOR'],tvfName:['Black & white','Faded colour','Natural colour'],chT:'Channel knob: switches the picture filter',bright:'Bright',antT:'Antenna: glitches on/off',footTV:'Turn the channel knob for black & white, faded or natural colour, and tap the antenna to switch glitches on or off.',noVideo:'Audio-only file: its cover shows on screen',
+ skin:'Player style',gramo:'Gramophone',radio:'Old radio',switchSkin:'Switch player style',static:'Static',brand:'ETHER',tuneT:'Tuning knob: turn it to scrub',dialT:'Dial pointer',cities:['Cairo','Baghdad','Damascus','Beirut','Muscat','Tunis'],footRadio:'Drag the red dial pointer or turn the tuning knob to scrub.',
  nowPlaying:'Now playing',upNext:'Up next',power:'Power',start:'Start',stop:'Stop',volume:'Volume',bass:'Bass',treble:'Treble',crackle:'Crackle',pitch:'Pitch',
  addMusic:'Add music',library:'Library',repeat:'Repeat',shuffle:'Shuffle',prev:'Previous',next:'Next',speed:'Speed',startStop:'Start / Stop',seek:'Position',settings:'Settings',close:'Close',
  cue:'Cue lever',handCue:'Record: turn it by hand to scrub',hideLid:'Hide cover',showLid:'Show cover',showLidSet:'Show the top cover',fullscreen:'Full screen',restArm:'Arm rest: return arm and stop',lampT:'Platter lamp',
  emptyTitle:'Put on a record',emptySub:'Add a YouTube link or an audio file from your device',noNext:'End of record',
  addTitle:'Add music',tabYT:'YouTube link',tabFile:'From my files',ytPh:'Paste a YouTube video or playlist link…',addBtn:'Add to library only',
  browseYT:'Browse YouTube',browseSub:'Pick a video, tap Share → Copy link, then come back here',backHint:'Back from YouTube? If you copied the video link, tap here:',pastePlay:'Paste link and play now',playNow:'Play now',pasteManual:'Long-press the box and choose Paste, then tap Play now.',noLinkClip:'No YouTube link found on the clipboard.',
- ytHint:'Paste several links at once, one per line. Playlist links are imported whole. Only the sound plays.',fileDrop:'Choose audio files or drop them here',fileHint:'MP3 · M4A · WAV · OGG · FLAC',
+ ytHint:'Paste several links at once, one per line. Playlist links are imported whole. Only the sound plays.',fileDrop:'Choose audio or video files, or drop them here',fileHint:'MP3 · M4A · WAV · FLAC · video MP4 · MOV',
  fileSaved:'Files are kept in this browser on this device, so they are here when you come back.',needHost:'YouTube needs the site opened from a hosted https link, not as a local file.',
  language:'Language',scene:'Background',bodyColor:'Body colour',metal:'Metal',ownPhoto:'My own photo',removePhoto:'Remove photo',autoNext:'Auto-play next',clearLib:'Empty the library',clear:'Clear all',confirmClear:'Tap again to confirm',
  landHint:'Swipe up on the screen to hide Safari\'s bars and the turntable grows. For true full screen, add the site to your Home Screen.',
@@ -625,7 +704,7 @@ const t=(k,...a)=>{const v=(T[lang]||T.ar)[k];return typeof v==='function'?v(...
 const S={tracks:[],idx:store.get('idx',-1),power:false,motor:false,rpm:store.get('rpm',33),pitch:store.get('pitch',0),
  vol:store.get('vol',.8),bass:store.get('bass',.5),treb:store.get('treb',.5),crackle:store.get('crackle',true),light:store.get('light',true),
  repeat:store.get('repeat','off'),shuffle:store.get('shuffle',false),autoNext:store.get('autoNext',true),
- finish:store.get('finish','cherry'),metal:store.get('metal','chrome'),scene:store.get('scene','lamp'),nolid:store.get('nolid',false),skin:store.get('skin','gramo'),pos:0};
+ finish:store.get('finish','cherry'),metal:store.get('metal','chrome'),scene:store.get('scene','lamp'),nolid:store.get('nolid',false),skin:store.get('skin','gramo'),tvf:store.get('tvf',0),tvb:store.get('tvb',.5),pos:0};
 let tuning=false,dialDrag=null,level=0,an=null,anBuf=null,rstat=null;
 const cur=()=>S.tracks[S.idx]||null;
 let seq=0;
@@ -674,7 +753,7 @@ function ensureAudio(){
 function applyEQ(){if(!ac)return;bassF.gain.value=(S.bass-.5)*24;trebF.gain.value=(S.treb-.5)*24}
 function applyVol(){if(ac&&volGain&&!braking)volGain.gain.setTargetAtTime(gainFor(S.vol),ac.currentTime,.03);if(!ac)au.volume=S.vol;if(ytOK())yt.setVolume(Math.round(S.vol*100));applyCrackle()}
 function applyCrackle(){if(!ac||!crk)return;const on=S.crackle&&S.power&&ARM.state==='down'&&!hand&&!dialDrag;const rad=S.skin==='radio';
- crk.gain.setTargetAtTime(on&&!rad?.55*S.vol:0,ac.currentTime,on?.15:.05);
+ crk.gain.setTargetAtTime(on&&S.skin==='gramo'?.55*S.vol:0,ac.currentTime,on?.15:.05);
  if(rstat)rstat.gain.setTargetAtTime(rad?(tuning&&S.power?.6:on?.14:0)*S.vol:0,ac.currentTime,tuning?.03:.12)}
 function makeStatic(){const sr=ac.sampleRate,n=Math.floor(sr*6),b=ac.createBuffer(2,n,sr);
  for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);let lp=0;for(let i=0;i<n;i++){const x=i/sr;lp=lp*.35+(Math.random()*2-1)*.65;d[i]=lp*.12*(.6+.4*Math.sin(2*Math.PI*x/3+ch*1.7))}
@@ -793,7 +872,7 @@ function setArm(a,l){ARM.angle=a;if(l!=null)ARM.lift=l;const k=ARM.lift;
  armSh.setAttribute('transform',`translate(${(8+k*20).toFixed(1)} ${(10+k*24).toFixed(1)}) rotate(${a.toFixed(3)} 915 120)`);
  armSh.setAttribute('opacity',(.5-k*.2).toFixed(2));
  cueLever.setAttribute('transform',ARM.state==='lifted'||ARM.state==='drag'?'rotate(-38 968 284)':'')}
-function moveArm(to,lift,ms){if(S.skin==='radio')ms*=.45;if(ARM.tw)ARM.tw.cancel();return new Promise(res=>{const from=ARM.angle,fl=ARM.lift,t0=performance.now();let done=false;
+function moveArm(to,lift,ms){if(S.skin!=='gramo')ms*=.45;if(ARM.tw)ARM.tw.cancel();return new Promise(res=>{const from=ARM.angle,fl=ARM.lift,t0=performance.now();let done=false;
  const fin=()=>{if(done)return;done=true;clearTimeout(tm);ARM.tw=null;setArm(to,lift);res(true)};
  const step=n=>{if(done)return;const k=clamp((n-t0)/ms,0,1),e=k<.5?2*k*k:1-((2-2*k)**2)/2;setArm(from+(to-from)*e,fl+(lift-fl)*e);if(k<1)requestAnimationFrame(step);else fin()};
  requestAnimationFrame(step);const tm=setTimeout(fin,ms+150);ARM.tw={cancel(){if(done)return;done=true;clearTimeout(tm);ARM.tw=null;res(false)}}})}
@@ -801,14 +880,14 @@ function moveArm(to,lift,ms){if(S.skin==='radio')ms*=.45;if(ARM.tw)ARM.tw.cancel
 /* ---------------- Actions ---------------- */
 const isPlaying=()=>ARM.state==='down'||(ARM.state==='moving'&&S.motor);
 function setPower(on){ensureAudio();click();S.power=on;if(!on)stopAll();renderControls();applyCrackle()}
-function needleDown(f){ARM.state='down';setArm(ARM.angle,0);S.skin==='radio'?click():thump();const d=E.dur();
+function needleDown(f){ARM.state='down';setArm(ARM.angle,0);S.skin!=='gramo'?click():thump();const d=E.dur();
  if(kind()==='yt'&&!(d>0))pendingF=f;
  applyCrackle();mediaState('playing');renderControls();
  if(kind()==='yt'&&!ytOK()){const tr=cur(),my=seq;toast(t('ytLoading'));
   Promise.race([ensureYT(),sleep(15000).then(()=>{throw 'slow'})]).then(()=>{if(cur()!==tr||ARM.state!=='down'||my!==seq)return;const dd=tr.duration||0;pendingF=dd>0?0:f;yt.loadVideoById({videoId:tr.ytId,startSeconds:dd>0?f*dd:0});yt.unMute();yt.setVolume(Math.round(S.vol*100));armWaitTap()})
   .catch(e=>{if(cur()!==tr||ARM.state!=='down')return;toast(t('ytFail')+' ('+String(e)+')');directEmbed(tr,(tr.duration||0)*f)});return}
  E.seek(d>0?f*d:0);E.play();
- if(S.skin==='radio'&&kind()==='file'&&ac&&volGain){const g=volGain.gain;g.cancelScheduledValues(ac.currentTime);g.setValueAtTime(0,ac.currentTime);g.setTargetAtTime(gainFor(S.vol),ac.currentTime+.08,.45)}
+ if(S.skin!=='gramo'&&kind()==='file'&&ac&&volGain){const g=volGain.gain;g.cancelScheduledValues(ac.currentTime);g.setValueAtTime(0,ac.currentTime);g.setTargetAtTime(gainFor(S.vol),ac.currentTime+.08,.45)}
  if(kind()==='yt')armWaitTap()}
 async function playFrom(f){const my=++seq;prime();S.motor=true;renderControls();ARM.state='moving';applyCrackle();
  if(ARM.lift<.9&&!await moveArm(ARM.angle,1,220))return;if(my!==seq)return;
@@ -816,7 +895,7 @@ async function playFrom(f){const my=++seq;prime();S.motor=true;renderControls();
  if(!await moveArm(a,0,420))return;if(my!==seq)return;needleDown(f)}
 async function stopAll(){const my=++seq;const was=ARM.state;S.motor=false;if(was==='down')S.pos=E.time();ARM.state='moving';applyCrackle();renderControls();mediaState('paused');
  if(waitTimer){clearTimeout(waitTimer);waitTimer=null}ytWrap.classList.remove('tap');
- if(was==='down')await(S.skin==='radio'?fadeOut():brake());else E.pause();if(my!==seq)return;
+ if(was==='down')await(S.skin!=='gramo'?fadeOut():brake());else E.pause();if(my!==seq)return;
  if(!await moveArm(ARM.angle,1,240))return;if(my!==seq)return;
  if(!await moveArm(0,1,800))return;if(my!==seq)return;
  await moveArm(0,.3,260);if(my!==seq)return;ARM.state='rest';renderControls()}
@@ -919,9 +998,9 @@ function buildDial(){const x0=110,x1=710;let h='';
  [55,60,70,80,90,100,110,120,130,140,160].forEach((f,i)=>{h+=`<text class="fq" x="${x0+(x1-x0)*i/10}" y="628">${f}</text>`});
  const c=t('cities');c.forEach((n,i)=>{const x=x0+(x1-x0)*(i+.5)/c.length;h+=`<line class="tk" x1="${x}" y1="748" x2="${x}" y2="758"/><text class="ct" x="${x}" y="784">${esc(n)}</text>`});
  $('#scale').innerHTML=h;$('#rBrand').textContent=t('brand')}
-function applySkin(k){S.skin=k==='radio'?'radio':'gramo';store.set('skin',S.skin);R.classList.toggle('radio',S.skin==='radio');
- const c=$('#lblCrk');c.dataset.t=S.skin==='radio'?'static':'crackle';c.textContent=t(c.dataset.t);
- const f=$('#footT');f.dataset.t=S.skin==='radio'?'footRadio':'footNote';f.textContent=t(f.dataset.t);
+function applySkin(k){S.skin=['radio','tv'].includes(k)?k:'gramo';store.set('skin',S.skin);R.classList.toggle('radio',S.skin==='radio');R.classList.toggle('tv',S.skin==='tv');if(S.skin!=='tv')clearTVPos();applyTV();
+ const c=$('#lblCrk');c.dataset.t={radio:'static',tv:'glitch'}[S.skin]||'crackle';c.textContent=t(c.dataset.t);
+ const f=$('#footT');f.dataset.t={radio:'footRadio',tv:'footTV'}[S.skin]||'footNote';f.textContent=t(f.dataset.t);
  player.classList.remove('fade');void player.offsetWidth;player.classList.add('fade');applyCrackle();renderControls();fit()}
 const needleG=$('#rNeedle'),eyeSh=$('#eyeShadow'),coneG=$('#cone');
 function drawRadio(n){const d=E.dur();let f;
@@ -936,6 +1015,52 @@ function drawRadio(n){const d=E.dur();let f;
  eyeSh.setAttribute('d',`M${cx} ${cy}L${(cx+r*Math.sin(a1)).toFixed(1)} ${(cy-r*Math.cos(a1)).toFixed(1)}A${r} ${r} 0 0 1 ${(cx+r*Math.sin(a2)).toFixed(1)} ${(cy-r*Math.cos(a2)).toFixed(1)}Z`);
  coneG.setAttribute('transform',`translate(500 300) scale(${(1+level*.035).toFixed(4)}) translate(-500 -300)`)}
 
+/* ---------------- TV: picture, filters, glitches ---------------- */
+const TVF=['grayscale(1) contrast(1.35) brightness(1.05) blur(.4px)','sepia(.5) saturate(.55) contrast(1.12) hue-rotate(-12deg) blur(.35px)','saturate(1.12) contrast(1.08) blur(.3px)'];
+const tvScreen=$('#tvScreen'),tvPic=$('#tvPic'),tvCard=$('#tvCard'),tvFx=$('#tvFx'),tvNoise=$('#tvNoise'),ytHost=$('#ytHost');
+const nctx=tvNoise.getContext('2d');const nimg=nctx.createImageData(160,120);
+let tvKey='',tvLastPower=null,glitchUntil=0,nextGlitch=0,gType='',gStart=0,gX=0,tvFrame=0;
+function tvFilter(){return TVF[S.tvf]+` brightness(${(.6+S.tvb*.8).toFixed(2)})`}
+function applyTV(){const f=tvFilter();tvPic.style.filter=f;ytWrap.style.filter=S.skin==='tv'?f:'';
+ $('#crot').style.transform=`rotate(${[-40,0,40][S.tvf]}deg)`;[0,1,2].forEach(i=>$('#tvl'+i).classList.toggle('on',i===S.tvf));
+ $('#chk').setAttribute('aria-valuetext',t('tvfName')[S.tvf])}
+function buildTVLabels(){const L=t('tvf');[0,1,2].forEach(i=>$('#tvl'+i).textContent=L[i]);$('#tvlB').textContent=t('bright');$('#tBrand').textContent=t('brand')}
+function clearTVPos(){['left','top','width','height','borderRadius','transform','filter'].forEach(k=>{ytWrap.style[k]=''});ytWrap.classList.remove('tvhide');ytHost.style.transform=''}
+function placeTV(){const r=tvScreen.getBoundingClientRect();const br=`${(r.width*.081).toFixed(1)}px / ${(r.height*.105).toFixed(1)}px`;
+ for(const el of [ytWrap,tvFx]){el.style.left=r.left+'px';el.style.top=r.top+'px';el.style.width=r.width+'px';el.style.height=r.height+'px';el.style.borderRadius=br}
+ ytWrap.style.transform='none'}
+function tvPowerFx(on){tvFx.classList.remove('pon','poff');void tvFx.offsetWidth;tvFx.classList.add(on?'pon':'poff');if(on)setTimeout(()=>tvFx.classList.remove('pon'),800)}
+$('#chk').addEventListener('click',()=>{ensureAudio();click();S.tvf=(S.tvf+1)%3;store.set('tvf',S.tvf);applyTV();toast(t('tvfName')[S.tvf]);if(S.power){glitchUntil=performance.now()+260;gType='jit';gStart=performance.now()}});
+$('#chk').addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowUp:1,ArrowLeft:2,ArrowDown:2}[e.key];if(!k)return;e.preventDefault();e.stopPropagation();S.tvf=(S.tvf+k)%3;store.set('tvf',S.tvf);applyTV()});
+const antEl=$('#ant');const antAct=()=>{ensureAudio();click();antEl.classList.remove('wig');void antEl.getBoundingClientRect();antEl.classList.add('wig');S.crackle=!S.crackle;store.set('crackle',S.crackle);applyCrackle();renderControls();if(S.power){glitchUntil=performance.now()+400;gType='tear';gStart=performance.now()}};
+antEl.addEventListener('click',antAct);antEl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();antAct()}});
+function drawTV(n){placeTV();const tr=cur(),on=S.power,playing=ARM.state==='down';
+ if(tvLastPower!==null&&tvLastPower!==on)tvPowerFx(on);tvLastPower=on;
+ const isYT=!!(tr&&tr.type==='yt'),hasVid=!!(tr&&tr.type==='file'&&au.videoWidth>0);
+ const showYT=on&&isYT&&(playing||directMode||ytWrap.classList.contains('tap'));
+ const cv=tr?coverURL(tr):'';
+ const key=[on,hasVid,showYT,cv].join('|');
+ if(key!==tvKey){tvKey=key;tvScreen.classList.toggle('off',!on);tvScreen.classList.toggle('vid',on&&hasVid);tvScreen.classList.toggle('card',on&&!hasVid&&!showYT);
+  tvCard.classList.toggle('bars',!cv);tvCard.style.backgroundImage=cv?`url("${cv}")`:''}
+ ytWrap.classList.toggle('tvhide',!showYT);
+ // glitches
+ const active=on&&(playing||!hasVid);
+ if(active&&S.crackle&&playing&&n>nextGlitch){gStart=n;glitchUntil=n+90+Math.random()*340;gType=['jit','jit','roll','tear','jit'][Math.random()*5|0];nextGlitch=n+2200+Math.random()*6500;gX=(Math.random()-.5)*26;
+  if(ac&&rstat)rstat.gain.setTargetAtTime(.22*S.vol,ac.currentTime,.01),setTimeout(applyCrackle,glitchUntil-n)}
+ const g=n<glitchUntil&&on;const tgt=isYT?ytHost:tvPic;const other=isYT?tvPic:ytHost;other.style.transform='';
+ if(g){const k=(n-gStart)/Math.max(1,glitchUntil-gStart);
+  if(gType==='jit')tgt.style.transform=`translateX(${(gX*(Math.random()*.6+.7)).toFixed(1)}px) skewX(${((Math.random()-.5)*5).toFixed(2)}deg)`;
+  else if(gType==='roll')tgt.style.transform=`translateY(${(-(1-k)*35).toFixed(1)}%)`;
+  else tgt.style.transform=`translateX(${(Math.random()*6-3).toFixed(1)}px)`}
+ else tgt.style.transform='';
+ const tear=$('#tvTear');tear.style.display=g&&gType!=='roll'?'block':'none';if(g)tear.style.top=(Math.random()*85).toFixed(1)+'%';
+ // noise
+ let no=0;if(on){no=playing?(S.tvf===2?.07:.11):.13;if(!S.crackle)no*=.5;if(g)no=.42;if(!tr)no=.3}
+ tvNoise.style.opacity=no.toFixed(2);
+ if(no>0&&(tvFrame++&1)===0){const d=nimg.data;for(let i=0;i<d.length;i+=4){const v=Math.random()*255|0;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}nctx.putImageData(nimg,0,0)}
+ $('#tvFlick').style.opacity=on?(Math.random()*.035).toFixed(3):'0'}
+au.addEventListener('loadedmetadata',()=>{tvKey=''});
+
 /* ---------------- Rendering ---------------- */
 const hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h};
 function renderNow(){const tr=cur(),has=!!tr;
@@ -943,6 +1068,7 @@ function renderNow(){const tr=cur(),has=!!tr;
  $('#npArtist').textContent=has?(tr.artist||''):t('emptySub');$('#npArtist').classList.toggle('wrap',!has);
  $('#npMeta').innerHTML=has?`<span class="badge ${tr.type==='yt'?'yt':''}">${esc(t(tr.type==='yt'?'yt':'file'))}</span><span>${esc(tr.album||(t('track')+' '+(S.idx+1)+' / '+S.tracks.length))}</span>`:'';
  $('#plTitle').textContent=has?tr.title:t('emptyTitle');$('#plSub').textContent=has?([tr.artist,t(tr.type==='yt'?'yt':'file')].filter(Boolean).join(' · ')):t('emptySub');
+ $('#tvCardT').textContent=t('brand');
  {const tt=has?tr.title:t('emptyTitle');$('#dialTitle').textContent=tt.length>34?tt.slice(0,33)+'…':tt}
  $('#emptyCta').hidden=has;$('#prog').hidden=!has;
  const isYT=has&&tr.type==='yt';
@@ -1046,20 +1172,22 @@ function applyLang(l){lang=T[l]?l:'ar';store.set('lang',lang);R.lang=lang;R.dir=
  $$('[data-tp]').forEach(el=>el.placeholder=t(el.dataset.tp));
  $$('[data-ta]').forEach(el=>{el.setAttribute('aria-label',t(el.dataset.ta));el.title=t(el.dataset.ta)});
  $('#cue').setAttribute('aria-label',t('cue'));$('#rest').setAttribute('aria-label',t('restArm'));$('#lampBtn').setAttribute('aria-label',t('lampT'));$('#armHit').setAttribute('aria-label',t('seek'));
+ buildTVLabels();$('#chk').setAttribute('aria-label',t('chT'));$('#chk').title=t('chT');$('#ant').setAttribute('aria-label',t('antT'));
  $('#tune').setAttribute('aria-label',t('tuneT'));$('#dialHit').setAttribute('aria-label',t('dialT'));buildDial();
- {const c=$('#lblCrk');c.dataset.t=S.skin==='radio'?'static':'crackle';c.textContent=t(c.dataset.t);const f=$('#footT');f.dataset.t=S.skin==='radio'?'footRadio':'footNote';f.textContent=t(f.dataset.t)}
+ {const c=$('#lblCrk');c.dataset.t={radio:'static',tv:'glitch'}[S.skin]||'crackle';c.textContent=t(c.dataset.t);const f=$('#footT');f.dataset.t={radio:'footRadio',tv:'footTV'}[S.skin]||'footNote';f.textContent=t(f.dataset.t)}
  buildSwatches();renderAll();fit()}
 
 /* ---------------- Knobs ---------------- */
 function knob(el){const key=el.dataset.k;el.setAttribute('role','slider');el.tabIndex=0;el.setAttribute('aria-valuemin',0);el.setAttribute('aria-valuemax',100);
- el.dataset.ta={vol:'volume',bass:'bass',treb:'treble'}[key];
+ el.dataset.ta={vol:'volume',bass:'bass',treb:'treble',tvb:'bright'}[key];
  const draw=()=>{el.querySelector('.cap').style.transform=`rotate(${-135+270*S[key]}deg)`;el.setAttribute('aria-valuenow',Math.round(S[key]*100))};
- const set=v=>{S[key]=clamp(v,0,1);store.set(key,S[key]);draw();if(key==='vol')applyVol();else applyEQ()};
+ const set=v=>{S[key]=clamp(v,0,1);store.set(key,S[key]);draw();if(key==='vol')applyVol();else if(key==='tvb')applyTV();else applyEQ()};
  let sy=0,sx=0,sv=0,drag=false;
  el.addEventListener('pointerdown',e=>{e.preventDefault();ensureAudio();drag=true;sy=e.clientY;sx=e.clientX;sv=S[key];try{el.setPointerCapture(e.pointerId)}catch(x){}});
  el.addEventListener('pointermove',e=>{if(drag)set(sv+((sy-e.clientY)+(e.clientX-sx))/160)});
  el.addEventListener('pointerup',()=>drag=false);el.addEventListener('pointercancel',()=>drag=false);
  el.addEventListener('dblclick',()=>set(key==='vol'?.8:.5));
+ if(key==='tvb')el.style.cursor='ns-resize';
  el.addEventListener('wheel',e=>{e.preventDefault();set(S[key]-Math.sign(e.deltaY)*.04)},{passive:false});
  el.addEventListener('keydown',e=>{const k={ArrowUp:.05,ArrowRight:.05,ArrowDown:-.05,ArrowLeft:-.05}[e.key];if(k!=null){e.preventDefault();e.stopPropagation();set(S[key]+k)}});
  draw()}
@@ -1091,7 +1219,7 @@ async function readTags(file){const out={};try{const h=new Uint8Array(await file
   o+=1;const dl=termLen(d,o,enc);o+=dl+(enc===1||enc===2?2:1);if(!mime.includes('/'))mime='image/'+mime;
   if(o<d.length&&!out.cover)out.cover=new Blob([d.slice(o)],{type:mime})}}catch(e){}return out}
 function probe(tr){try{const a=new Audio();a.preload='metadata';const u=URL.createObjectURL(tr.blob);a.src=u;a.onloadedmetadata=()=>{if(isFinite(a.duration)){tr.duration=a.duration;DB.put(tr);renderLib();if(tr===cur())renderNow()}URL.revokeObjectURL(u)};a.onerror=()=>URL.revokeObjectURL(u)}catch(e){}}
-async function addFiles(list){const files=[...list].filter(f=>/^audio\//.test(f.type)||/\.(mp3|m4a|aac|wav|ogg|oga|opus|flac|webm|weba|mp4)$/i.test(f.name));
+async function addFiles(list){const files=[...list].filter(f=>/^(audio|video)\//.test(f.type)||/\.(mp3|m4a|aac|wav|ogg|oga|opus|flac|webm|weba|mp4|m4v|mov)$/i.test(f.name));
  if(!files.length){toast(t('noFiles'));return}
  for(const f of files){const tg=await readTags(f);const tr={id:newId('f'),type:'file',blob:f,title:tg.title||f.name.replace(/\.[^.]+$/,''),artist:tg.artist||'',album:tg.album||'',cover:tg.cover||null,duration:0,order:S.tracks.length};
   S.tracks.push(tr);DB.put(tr);probe(tr)}
@@ -1129,7 +1257,8 @@ $('#bAdd').addEventListener('click',()=>openSheet('shAdd'));$('#emptyCta').addEv
 $('#bLib').addEventListener('click',()=>openSheet('shLib'));$('#bLib2').addEventListener('click',()=>openSheet('shLib'));
 $('#bSet').addEventListener('click',()=>openSheet('shSet'));$('#pSet').addEventListener('click',()=>openSheet('shSet'));
 $('#bHide').addEventListener('click',()=>setLid(false));
-$('#bSkin').addEventListener('click',()=>{click();applySkin(S.skin==='radio'?'gramo':'radio')});$('#pSkin').addEventListener('click',()=>{click();applySkin(S.skin==='radio'?'gramo':'radio')});
+const nextSkin=()=>({gramo:'radio',radio:'tv',tv:'gramo'})[S.skin]||'gramo';
+$('#bSkin').addEventListener('click',()=>{click();applySkin(nextSkin())});$('#pSkin').addEventListener('click',()=>{click();applySkin(nextSkin())});
 $$('[data-skin]').forEach(b=>b.addEventListener('click',()=>applySkin(b.dataset.skin)));$$('.hinge').forEach(h=>h.addEventListener('click',()=>setLid(false)));
 $('#pLid').addEventListener('click',()=>setLid(true));$('#pFull').addEventListener('click',toggleFull);
 $('#sLid').addEventListener('click',()=>setLid(!!S.nolid));
@@ -1181,7 +1310,7 @@ document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,[rol
  const k=e.key.toLowerCase();
  if(e.key===' '){e.preventDefault();startStop()}
  else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){if(ARM.state==='down'){e.preventDefault();E.seek(clamp(E.time()+(e.key==='ArrowRight'?10:-10),0,E.dur()))}}
- else if(k==='n')next();else if(k==='p')prev();else if(k==='c')cue();else if(k==='h')setLid(!!S.nolid);else if(k==='r')applySkin(S.skin==='radio'?'gramo':'radio');else if(k==='f')toggleFull()});
+ else if(k==='n')next();else if(k==='p')prev();else if(k==='c')cue();else if(k==='h')setLid(!!S.nolid);else if(k==='r')applySkin(nextSkin());else if(k==='f')toggleFull()});
 
 /* ---------------- Animation loop ---------------- */
 let lastT=performance.now();
@@ -1190,11 +1319,11 @@ function frame(n){const dt=Math.min(.05,(n-lastT)/1000);lastT=n;
   const acc=target>omega?260:150;omega+=clamp(target-omega,-acc*dt,acc*dt);
   if(omega>.01){rot=(rot+omega*dt)%360;spinEl.style.transform=`rotate(${rot.toFixed(2)}deg)`}
   if(ARM.state==='down'&&!ARM.tw&&cur()&&!dialDrag){const d=E.dur(),tm=E.time();if(d>0)setArm(angleForF(tm/d),0);showProgress(tm,d)}}
- if(S.skin==='radio')drawRadio(n);
+ if(S.skin==='radio')drawRadio(n);else if(S.skin==='tv')drawTV(n);
  requestAnimationFrame(frame)}
 
 /* ---------------- Boot ---------------- */
-R.classList.toggle('radio',S.skin==='radio');applyMetal(S.metal);applyFinish(S.finish);applyScene(S.scene);applyLang(lang);setArm(0,.3);requestAnimationFrame(frame);
+R.classList.toggle('radio',S.skin==='radio');R.classList.toggle('tv',S.skin==='tv');applyMetal(S.metal);applyFinish(S.finish);applyScene(S.scene);applyLang(lang);setArm(0,.3);applyTV();requestAnimationFrame(frame);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 DB.open().then(async()=>{const ph=await DB.kvGet('bgPhoto');if(ph){try{photoURL=URL.createObjectURL(ph)}catch(e){}}buildSwatches();applyScene(store.get('scene','lamp'));
  const rows=await DB.all();S.tracks=rows.sort((a,b)=>(a.order??0)-(b.order??0));
