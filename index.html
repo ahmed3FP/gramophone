@@ -149,6 +149,40 @@ background:conic-gradient(from 215deg,transparent 0deg,rgba(255,255,255,.16) 22d
 .lamp{fill:#3a2616;transition:fill .3s}
 .lamp.on{fill:#ffb54a;filter:drop-shadow(0 0 8px #ff9a2a)}
 
+/* ---------- Radio skin ---------- */
+.rface{display:none;position:absolute;inset:0}
+html.radio .rface{display:block}
+html.radio .spin,html.radio .sheen,html.radio .spindle,html.radio #armsvg{display:none}
+.rface>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#grille{clip-path:url(#clipArch)}html.land #grille{clip-path:url(#clipRect)}
+.gfA{display:inline}.gfR{display:none}html.land .gfA{display:none}html.land .gfR{display:inline}
+#dialHit{cursor:ew-resize;touch-action:none;pointer-events:all}
+#dialLight{opacity:0;transition:opacity .9s ease-out}
+html.rlit #dialLight{opacity:1}
+.rface{--dink:#6d5a3e}html.rlit .rface{--dink:#3a2410}
+.fq{font:600 22px var(--fm);fill:var(--dink);text-anchor:middle}
+.ct{font:600 19px var(--fa);fill:var(--dink);text-anchor:middle}
+html[lang=en] .ct{font-size:16px}
+.lid-top .eyebrow{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk{stroke:var(--dink);stroke-width:2}
+#dialTitle{font:600 28px var(--fs);fill:var(--dink);text-anchor:middle}
+#rBrand{font:700 30px var(--fs);fill:var(--mink);text-anchor:middle}
+#eyeGlow{fill:#14301a;transition:fill .8s}html.rlit #eyeGlow{fill:url(#eyeOn)}
+.tune{position:absolute;left:87%;top:84.66%;width:13%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;touch-action:none;cursor:grab}
+.tune .trot{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(#1b120c 0 5deg,#45331f 5deg 10deg);box-shadow:0 6px 12px rgba(0,0,0,.6),0 0 0 2px rgba(0,0,0,.5)}
+.tune .trot::before{content:"";position:absolute;inset:15%;border-radius:50%;background:repeating-radial-gradient(circle,rgba(255,255,255,0) 0 1.5px,rgba(0,0,0,.05) 2px 2.5px),conic-gradient(from 20deg,var(--m2),var(--m4) 15%,var(--m1) 32%,var(--m3) 50%,var(--m1) 68%,var(--m4) 84%,var(--m2));box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 4px rgba(0,0,0,.5)}
+.tune .trot::after{content:"";position:absolute;left:calc(50% - 2px);top:18%;width:4px;height:24%;border-radius:2px;background:var(--mink)}
+html.radio .lid{margin-bottom:14px;border-radius:14px}
+html.radio .lid .hinge{display:none}
+html.radio .plinth{margin-top:0}
+html.radio:not(.land) .plinth{border-radius:50% 50% 26px 26px/14% 14% 26px 26px;padding-top:44px}
+html.radio.nolid:not(.land) .plinth{padding-top:66px}
+html.radio.nolid:not(.land) .plate{margin-inline:28px}
+html.radio.land .player{gap:14px}
+html.radio.land .lid{margin:0;border-radius:16px}
+html.radio.land .plinth{border-radius:22px}
+.ic-rec{display:none}html.radio .ic-rec{display:inline}html.radio .ic-rad{display:none}
+
 /* ---------- Controls ---------- */
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
 .lbl{font:600 11px/1.1 var(--fa);letter-spacing:.14em;text-transform:uppercase;color:var(--lbl);text-shadow:var(--lblsh)}
@@ -313,6 +347,7 @@ background:#f3eadf;color:#1d1814;padding:11px 16px;border-radius:12px;font-size:
       <div class="lang" role="group" aria-label="Language">
         <button data-lang="ar" lang="ar">ع</button><button data-lang="en" lang="en">EN</button>
       </div>
+      <button class="icon-btn" id="bSkin" data-ta="switchSkin"><svg class="ic-rad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="9" cy="13.5" r="3.2"/><path d="M15 11h3M15 14h3M7 7l9-4"/></svg><svg class="ic-rec" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r=".6" fill="currentColor"/></svg></button>
       <button class="icon-btn" id="bHide" data-ta="hideLid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h16v6H4z"/><path d="M8 9l4-4 4 4"/></svg></button>
       <button class="icon-btn" id="bSet" data-ta="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
@@ -340,6 +375,7 @@ background:#f3eadf;color:#1d1814;padding:11px 16px;border-radius:12px;font-size:
     <div class="plate" id="plate">
       <button class="pbtn" id="pLid" data-ta="showLid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v6H4z"/><path d="M8 15l4 4 4-4"/></svg></button>
       <div class="ptitle"><b id="plTitle"></b><small id="plSub"></small></div>
+      <button class="pbtn" id="pSkin" data-ta="switchSkin"><svg class="ic-rad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="9" cy="13.5" r="3.2"/><path d="M15 11h3M15 14h3M7 7l9-4"/></svg><svg class="ic-rec" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r=".6" fill="currentColor"/></svg></button>
       <a class="pbtn" id="pYT" href="https://m.youtube.com/?app=m&amp;persist_app=1" target="_blank" rel="noopener" data-ta="browseYT"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg></a>
       <button class="pbtn" id="pFull" data-ta="fullscreen" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       <button class="pbtn" id="pSet" data-ta="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
@@ -351,6 +387,49 @@ background:#f3eadf;color:#1d1814;padding:11px 16px;border-radius:12px;font-size:
       </div>
       <div class="sheen off" id="sheen"></div>
       <div class="spindle"></div>
+      <div class="rface" id="rface">
+        <svg id="rsvg" viewBox="0 0 1000 880">
+          <defs>
+            <clipPath id="clipArch"><path d="M70 525V250Q70 40 500 40Q930 40 930 250V525Z"/></clipPath>
+            <clipPath id="clipRect"><rect x="60" y="34" width="880" height="491" rx="36"/></clipPath>
+            <pattern id="cloth" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#b39765"/><path d="M0 0L8 8M8 0L0 8" stroke="#7f6640" stroke-width="1.2" opacity=".55"/><path d="M0 4H8" stroke="#d8c093" stroke-width=".8" opacity=".5"/></pattern>
+            <radialGradient id="coneG"><stop offset="0" stop-color="#000" stop-opacity=".06"/><stop offset=".55" stop-color="#000" stop-opacity=".26"/><stop offset=".63" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+            <linearGradient id="slatShade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".35" stop-color="#fff" stop-opacity=".2"/><stop offset=".7" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+            <linearGradient id="dialOn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9b0"/><stop offset=".6" stop-color="#f3c56e"/><stop offset="1" stop-color="#d8963c"/></linearGradient>
+            <linearGradient id="dialOff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3a26"/><stop offset="1" stop-color="#2a1f13"/></linearGradient>
+            <linearGradient id="glassG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset=".45" stop-color="#fff" stop-opacity=".06"/><stop offset=".46" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            <radialGradient id="eyeOn"><stop offset="0" stop-color="#e6ffc0"/><stop offset=".45" stop-color="#6ff07a"/><stop offset="1" stop-color="#1c7a2c"/></radialGradient>
+            <linearGradient id="mH" x1="0" x2="1"><stop offset="0" style="stop-color:var(--m0)"/><stop offset=".3" style="stop-color:var(--m4)"/><stop offset=".6" style="stop-color:var(--m2)"/><stop offset="1" style="stop-color:var(--m0)"/></linearGradient>
+            <radialGradient id="mR" cx=".38" cy=".34" r=".75"><stop offset="0" style="stop-color:var(--m4)"/><stop offset=".4" style="stop-color:var(--m3)"/><stop offset=".8" style="stop-color:var(--m1)"/><stop offset="1" style="stop-color:var(--m0)"/></radialGradient>
+          </defs>
+          <path class="gfA" d="M70 525V250Q70 40 500 40Q930 40 930 250V525Z" fill="#000" opacity=".45" transform="translate(0 6)"/>
+          <rect class="gfR" x="60" y="40" width="880" height="491" rx="36" fill="#000" opacity=".45"/>
+          <g id="grille">
+            <rect x="40" y="20" width="920" height="520" fill="url(#cloth)"/>
+            <g id="cone"><circle cx="500" cy="300" r="215" fill="url(#coneG)"/><circle cx="500" cy="300" r="62" fill="#000" opacity=".13"/></g>
+            <rect x="104" y="30" width="28" height="500" rx="14" style="fill:var(--wood)"/><rect x="104" y="30" width="28" height="500" rx="14" fill="url(#slatShade)"/><rect x="200" y="30" width="28" height="500" rx="14" style="fill:var(--wood)"/><rect x="200" y="30" width="28" height="500" rx="14" fill="url(#slatShade)"/><rect x="296" y="30" width="28" height="500" rx="14" style="fill:var(--wood)"/><rect x="296" y="30" width="28" height="500" rx="14" fill="url(#slatShade)"/><rect x="392" y="30" width="28" height="500" rx="14" style="fill:var(--wood)"/><rect x="392" y="30" width="28" height="500" rx="14" fill="url(#slatShade)"/><rect x="488" y="30" width="28" height="500" rx="14" style="fill:var(--wood)"/><rect x="488" y="30" width="28" height="500" rx="14" fill="url(#slatShade)"/><rect x="584" y="30" width="28" height="500" rx="14" style="fill:var(--wood)"/><rect x="584" y="30" width="28" height="500" rx="14" fill="url(#slatShade)"/><rect x="680" y="30" width="28" height="500" rx="14" style="fill:var(--wood)"/><rect x="680" y="30" width="28" height="500" rx="14" fill="url(#slatShade)"/><rect x="776" y="30" width="28" height="500" rx="14" style="fill:var(--wood)"/><rect x="776" y="30" width="28" height="500" rx="14" fill="url(#slatShade)"/><rect x="872" y="30" width="28" height="500" rx="14" style="fill:var(--wood)"/><rect x="872" y="30" width="28" height="500" rx="14" fill="url(#slatShade)"/>
+          </g>
+          <path class="gfA" d="M70 525V250Q70 40 500 40Q930 40 930 250V525Z" fill="none" stroke="rgba(0,0,0,.55)" stroke-width="8"/>
+          <rect class="gfR" x="60" y="34" width="880" height="491" rx="36" fill="none" stroke="rgba(0,0,0,.55)" stroke-width="8"/>
+          <rect x="390" y="96" width="220" height="58" rx="29" fill="url(#mH)" stroke="rgba(0,0,0,.45)" stroke-width="2"/>
+          <text id="rBrand" x="500" y="136"></text>
+          <rect x="52" y="562" width="716" height="256" rx="24" fill="url(#mH)" stroke="rgba(0,0,0,.5)" stroke-width="2"/>
+          <rect x="70" y="580" width="680" height="220" rx="14" fill="url(#dialOff)"/>
+          <rect id="dialLight" x="70" y="580" width="680" height="220" rx="14" fill="url(#dialOn)"/>
+          <g id="scale"></g>
+          <text id="dialTitle" x="410" y="722"></text>
+          <g id="rNeedle"><rect x="-3" y="590" width="6" height="200" fill="#b8201a"/><rect x="-1" y="590" width="2" height="200" fill="#ff7a5a" opacity=".7"/></g>
+          <rect x="70" y="580" width="680" height="220" rx="14" fill="url(#glassG)" pointer-events="none"/>
+          <rect x="70" y="580" width="680" height="220" rx="14" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="3"/>
+          <rect id="dialHit" x="60" y="566" width="700" height="248" fill="transparent" role="slider" tabindex="0"/>
+          <circle cx="870" cy="598" r="52" fill="url(#mR)" stroke="rgba(0,0,0,.5)" stroke-width="2"/>
+          <circle cx="870" cy="598" r="39" fill="#0b160d"/>
+          <circle id="eyeGlow" cx="870" cy="598" r="33"/>
+          <path id="eyeShadow" fill="#081008"/>
+          <circle cx="870" cy="598" r="10" fill="#111"/>
+        </svg>
+        <div class="tune" id="tune" role="slider" tabindex="0" data-ta="tuneT"><div class="trot" id="trot"></div></div>
+      </div>
       <svg class="armsvg" id="armsvg" viewBox="0 0 1000 880">
         <defs>
           <linearGradient id="chH" x1="0" x2="1" y1="0" y2="0"><stop offset="0" style="stop-color:var(--m0)"/><stop offset=".32" style="stop-color:var(--m4)"/><stop offset=".55" style="stop-color:var(--m2)"/><stop offset=".8" style="stop-color:var(--m3)"/><stop offset="1" style="stop-color:var(--m0)"/></linearGradient>
@@ -414,7 +493,7 @@ background:#f3eadf;color:#1d1814;padding:11px 16px;border-radius:12px;font-size:
         <div class="kn"><div class="knob" id="kVol" data-k="vol"><div class="cap"></div></div><span class="lbl" data-t="volume"></span></div>
         <div class="kn" id="knBass"><div class="knob" id="kBass" data-k="bass"><div class="cap"></div></div><span class="lbl" data-t="bass"></span></div>
         <div class="kn" id="knTreb"><div class="knob" id="kTreb" data-k="treb"><div class="cap"></div></div><span class="lbl" data-t="treble"></span></div>
-        <div class="kn"><button class="tog" id="crackle" role="switch" aria-checked="true"><i></i><span class="led"></span></button><span class="lbl" data-t="crackle"></span></div>
+        <div class="kn"><button class="tog" id="crackle" role="switch" aria-checked="true"><i></i><span class="led"></span></button><span class="lbl" id="lblCrk" data-t="crackle"></span></div>
       </div>
       <div class="row prow">
         <span class="lbl" data-t="pitch"></span>
@@ -436,7 +515,7 @@ background:#f3eadf;color:#1d1814;padding:11px 16px;border-radius:12px;font-size:
     </div>
   </section>
 </main>
-<p class="foot"><span data-t="footNote"></span><span class="keys"><br><kbd>Space</kbd> <span data-t="kSpace"></span> · <kbd>←</kbd><kbd>→</kbd> <span data-t="kSeek"></span> · <kbd>N</kbd>/<kbd>P</kbd> <span data-t="kTrack"></span> · <kbd>C</kbd> <span data-t="cue"></span> · <kbd>H</kbd> <span data-t="hideLid"></span></span></p>
+<p class="foot"><span id="footT" data-t="footNote"></span><span class="keys"><br><kbd>Space</kbd> <span data-t="kSpace"></span> · <kbd>←</kbd><kbd>→</kbd> <span data-t="kSeek"></span> · <kbd>N</kbd>/<kbd>P</kbd> <span data-t="kTrack"></span> · <kbd>C</kbd> <span data-t="cue"></span> · <kbd>H</kbd> <span data-t="hideLid"></span> · <kbd>R</kbd> <span data-t="switchSkin"></span></span></p>
 </div>
 
 <div class="scrim" id="scrim" hidden></div>
@@ -469,6 +548,7 @@ background:#f3eadf;color:#1d1814;padding:11px 16px;border-radius:12px;font-size:
 
 <section class="sheet" id="shSet" hidden role="dialog" aria-modal="true" aria-labelledby="hSet">
   <header><h2 id="hSet" data-t="settings"></h2><button class="icon-btn" data-close data-ta="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <div class="set"><span data-t="skin"></span><div class="seg"><button data-skin="gramo" data-t="gramo"></button><button data-skin="radio" data-t="radio"></button></div></div>
   <div class="set"><span data-t="language"></span><div class="seg"><button data-lang="ar" lang="ar">العربية</button><button data-lang="en" lang="en">English</button></div></div>
   <div class="set"><span data-t="showLidSet"></span><button class="switch" id="sLid" role="switch" aria-checked="true" data-ta="showLidSet"></button></div>
   <div class="setb"><div class="seth"><span data-t="scene"></span><b id="scnName"></b></div><div class="sw scn" id="swScn"></div>
@@ -495,7 +575,8 @@ const store={get(k,d){try{const v=localStorage.getItem('gph.'+k);return v==null?
 
 /* ---------------- i18n ---------------- */
 const T={
-ar:{nowPlaying:'يُعزف الآن',upNext:'التالي',power:'تشغيل',start:'بدء',stop:'إيقاف',volume:'الصوت',bass:'الجهير',treble:'الحدّة',crackle:'خشخشة',pitch:'السرعة',
+ar:{skin:'شكل المشغّل',gramo:'جرامافون',radio:'راديو قديم',switchSkin:'تبديل الجرامافون والراديو',static:'تشويش',brand:'الأثير',tuneT:'مقبض الضبط: أدره للتقديم والترجيع',dialT:'مؤشر الموجة',cities:['القاهرة','بغداد','دمشق','بيروت','مسقط','تونس'],footRadio:'اسحب مؤشر الموجة الأحمر أو أدر مقبض الضبط للتقديم والترجيع.',
+ nowPlaying:'يُعزف الآن',upNext:'التالي',power:'تشغيل',start:'بدء',stop:'إيقاف',volume:'الصوت',bass:'الجهير',treble:'الحدّة',crackle:'خشخشة',pitch:'السرعة',
  addMusic:'أضف موسيقى',library:'مكتبتي',repeat:'تكرار',shuffle:'عشوائي',prev:'السابق',next:'التالي',speed:'سرعة الدوران',startStop:'بدء / إيقاف',seek:'موضع التشغيل',settings:'الإعدادات',close:'إغلاق',
  cue:'رفع/إنزال الإبرة',handCue:'الأسطوانة: أدِرها بيدك للتقديم والترجيع',hideLid:'إخفاء الغطاء',showLid:'إظهار الغطاء',showLidSet:'إظهار الغطاء العلوي',fullscreen:'ملء الشاشة',restArm:'مسند الذراع: إرجاع الذراع وإيقاف',lampT:'مصباح الصحن',
  emptyTitle:'ضع أسطوانة',emptySub:'أضف رابط يوتيوب أو ملفاً صوتياً من جهازك',noNext:'نهاية الأسطوانة',
@@ -515,7 +596,8 @@ ar:{nowPlaying:'يُعزف الآن',upNext:'التالي',power:'تشغيل',st
  tapVideo:'اضغط على الفيديو مرة لبدء الصوت',tapVideoPlay:'اضغط زر التشغيل في الفيديو، ثم أغلقه بـ × ويبقى الصوت',ytLoading:'جارٍ تجهيز يوتيوب…',noFiles:'لم أجد ملفات صوتية بين ما اخترت.',fileErr:'تعذّر تشغيل هذا الملف.',bgErr:'تعذّر حفظ الصورة.',
  del:'حذف',up:'لأعلى',down:'لأسفل',
  footNote:'اسحب الذراع إلى أي نقطة على الأسطوانة لتبدأ منها، أو أدِر الأسطوانة بإصبعك للتقديم والترجيع.',kSpace:'بدء/إيقاف',kSeek:'تقديم وترجيع',kTrack:'المقطع التالي/السابق',labelSide:'الوجه أ'},
-en:{nowPlaying:'Now playing',upNext:'Up next',power:'Power',start:'Start',stop:'Stop',volume:'Volume',bass:'Bass',treble:'Treble',crackle:'Crackle',pitch:'Pitch',
+en:{skin:'Player style',gramo:'Gramophone',radio:'Old radio',switchSkin:'Switch gramophone / radio',static:'Static',brand:'ETHER',tuneT:'Tuning knob: turn it to scrub',dialT:'Dial pointer',cities:['Cairo','Baghdad','Damascus','Beirut','Muscat','Tunis'],footRadio:'Drag the red dial pointer or turn the tuning knob to scrub.',
+ nowPlaying:'Now playing',upNext:'Up next',power:'Power',start:'Start',stop:'Stop',volume:'Volume',bass:'Bass',treble:'Treble',crackle:'Crackle',pitch:'Pitch',
  addMusic:'Add music',library:'Library',repeat:'Repeat',shuffle:'Shuffle',prev:'Previous',next:'Next',speed:'Speed',startStop:'Start / Stop',seek:'Position',settings:'Settings',close:'Close',
  cue:'Cue lever',handCue:'Record: turn it by hand to scrub',hideLid:'Hide cover',showLid:'Show cover',showLidSet:'Show the top cover',fullscreen:'Full screen',restArm:'Arm rest: return arm and stop',lampT:'Platter lamp',
  emptyTitle:'Put on a record',emptySub:'Add a YouTube link or an audio file from your device',noNext:'End of record',
@@ -543,7 +625,8 @@ const t=(k,...a)=>{const v=(T[lang]||T.ar)[k];return typeof v==='function'?v(...
 const S={tracks:[],idx:store.get('idx',-1),power:false,motor:false,rpm:store.get('rpm',33),pitch:store.get('pitch',0),
  vol:store.get('vol',.8),bass:store.get('bass',.5),treb:store.get('treb',.5),crackle:store.get('crackle',true),light:store.get('light',true),
  repeat:store.get('repeat','off'),shuffle:store.get('shuffle',false),autoNext:store.get('autoNext',true),
- finish:store.get('finish','cherry'),metal:store.get('metal','chrome'),scene:store.get('scene','lamp'),nolid:store.get('nolid',false),pos:0};
+ finish:store.get('finish','cherry'),metal:store.get('metal','chrome'),scene:store.get('scene','lamp'),nolid:store.get('nolid',false),skin:store.get('skin','gramo'),pos:0};
+let tuning=false,dialDrag=null,level=0,an=null,anBuf=null,rstat=null;
 const cur=()=>S.tracks[S.idx]||null;
 let seq=0;
 
@@ -583,11 +666,20 @@ function ensureAudio(){
   const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=450;
   crk=ac.createGain();crk.gain.value=0;
   const bs=ac.createBufferSource();bs.buffer=makeCrackle();bs.loop=true;bs.connect(hp).connect(crk).connect(ac.destination);bs.start();
+  const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1600;bp.Q.value=.6;rstat=ac.createGain();rstat.gain.value=0;
+  const ss=ac.createBufferSource();ss.buffer=makeStatic();ss.loop=true;ss.connect(bp).connect(rstat).connect(ac.destination);ss.start();
+  an=ac.createAnalyser();an.fftSize=256;anBuf=new Uint8Array(an.fftSize);volGain.connect(an);
   applyEQ()}catch(e){ac=null}}
  if(ac&&ac.state!=='running')ac.resume().catch(()=>{})}
 function applyEQ(){if(!ac)return;bassF.gain.value=(S.bass-.5)*24;trebF.gain.value=(S.treb-.5)*24}
 function applyVol(){if(ac&&volGain&&!braking)volGain.gain.setTargetAtTime(gainFor(S.vol),ac.currentTime,.03);if(!ac)au.volume=S.vol;if(ytOK())yt.setVolume(Math.round(S.vol*100));applyCrackle()}
-function applyCrackle(){if(!ac||!crk)return;const on=S.crackle&&S.power&&ARM.state==='down'&&!hand;crk.gain.setTargetAtTime(on?.55*S.vol:0,ac.currentTime,on?.15:.05)}
+function applyCrackle(){if(!ac||!crk)return;const on=S.crackle&&S.power&&ARM.state==='down'&&!hand&&!dialDrag;const rad=S.skin==='radio';
+ crk.gain.setTargetAtTime(on&&!rad?.55*S.vol:0,ac.currentTime,on?.15:.05);
+ if(rstat)rstat.gain.setTargetAtTime(rad?(tuning&&S.power?.6:on?.14:0)*S.vol:0,ac.currentTime,tuning?.03:.12)}
+function makeStatic(){const sr=ac.sampleRate,n=Math.floor(sr*6),b=ac.createBuffer(2,n,sr);
+ for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);let lp=0;for(let i=0;i<n;i++){const x=i/sr;lp=lp*.35+(Math.random()*2-1)*.65;d[i]=lp*.12*(.6+.4*Math.sin(2*Math.PI*x/3+ch*1.7))}
+  for(let k=0;k<45;k++){const at=Math.random()*n|0,amp=(Math.random()*.25)*(Math.random()<.5?-1:1),len=30+Math.random()*200|0;for(let j=0;j<len&&at+j<n;j++)d[at+j]+=amp*Math.exp(-j/(len/4))}}
+ return b}
 function thump(){if(!ac)return;const sr=ac.sampleRate,n=Math.floor(sr*.3),b=ac.createBuffer(1,n,sr),d=b.getChannelData(0);
  for(let i=0;i<n;i++){const x=i/sr;d[i]=(Math.sin(2*Math.PI*46*x)*.6+(Math.random()*2-1)*.35*Math.exp(-x*120))*Math.exp(-x*16)}
  const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;g.gain.value=.45*S.vol;s.connect(g).connect(ac.destination);s.start()}
@@ -668,6 +760,8 @@ const E={
 function prime(){ensureAudio();
  if(kind()==='yt'){if(ytOK()){yt.mute();yt.playVideo()}}
  else if(kind()==='file'&&au.src){if(ac&&volGain){volGain.gain.cancelScheduledValues(ac.currentTime);volGain.gain.value=0}else au.muted=true;au.play().catch(()=>{})}}
+function fadeOut(){return new Promise(res=>{if(kind()!=='file'||au.paused||!ac||!volGain){E.pause();res();return}
+ const g=volGain.gain;g.cancelScheduledValues(ac.currentTime);g.setTargetAtTime(0,ac.currentTime,.12);setTimeout(()=>{au.pause();g.cancelScheduledValues(ac.currentTime);g.setValueAtTime(gainFor(S.vol),ac.currentTime);res()},520)})}
 function brake(){return new Promise(res=>{if(kind()!=='file'||au.paused){E.pause();res();return}
  braking=true;const r0=au.playbackRate,t0=performance.now();
  const iv=setInterval(()=>{const k=(performance.now()-t0)/560;
@@ -699,7 +793,7 @@ function setArm(a,l){ARM.angle=a;if(l!=null)ARM.lift=l;const k=ARM.lift;
  armSh.setAttribute('transform',`translate(${(8+k*20).toFixed(1)} ${(10+k*24).toFixed(1)}) rotate(${a.toFixed(3)} 915 120)`);
  armSh.setAttribute('opacity',(.5-k*.2).toFixed(2));
  cueLever.setAttribute('transform',ARM.state==='lifted'||ARM.state==='drag'?'rotate(-38 968 284)':'')}
-function moveArm(to,lift,ms){if(ARM.tw)ARM.tw.cancel();return new Promise(res=>{const from=ARM.angle,fl=ARM.lift,t0=performance.now();let done=false;
+function moveArm(to,lift,ms){if(S.skin==='radio')ms*=.45;if(ARM.tw)ARM.tw.cancel();return new Promise(res=>{const from=ARM.angle,fl=ARM.lift,t0=performance.now();let done=false;
  const fin=()=>{if(done)return;done=true;clearTimeout(tm);ARM.tw=null;setArm(to,lift);res(true)};
  const step=n=>{if(done)return;const k=clamp((n-t0)/ms,0,1),e=k<.5?2*k*k:1-((2-2*k)**2)/2;setArm(from+(to-from)*e,fl+(lift-fl)*e);if(k<1)requestAnimationFrame(step);else fin()};
  requestAnimationFrame(step);const tm=setTimeout(fin,ms+150);ARM.tw={cancel(){if(done)return;done=true;clearTimeout(tm);ARM.tw=null;res(false)}}})}
@@ -707,13 +801,14 @@ function moveArm(to,lift,ms){if(ARM.tw)ARM.tw.cancel();return new Promise(res=>{
 /* ---------------- Actions ---------------- */
 const isPlaying=()=>ARM.state==='down'||(ARM.state==='moving'&&S.motor);
 function setPower(on){ensureAudio();click();S.power=on;if(!on)stopAll();renderControls();applyCrackle()}
-function needleDown(f){ARM.state='down';setArm(ARM.angle,0);thump();const d=E.dur();
+function needleDown(f){ARM.state='down';setArm(ARM.angle,0);S.skin==='radio'?click():thump();const d=E.dur();
  if(kind()==='yt'&&!(d>0))pendingF=f;
  applyCrackle();mediaState('playing');renderControls();
  if(kind()==='yt'&&!ytOK()){const tr=cur(),my=seq;toast(t('ytLoading'));
   Promise.race([ensureYT(),sleep(15000).then(()=>{throw 'slow'})]).then(()=>{if(cur()!==tr||ARM.state!=='down'||my!==seq)return;const dd=tr.duration||0;pendingF=dd>0?0:f;yt.loadVideoById({videoId:tr.ytId,startSeconds:dd>0?f*dd:0});yt.unMute();yt.setVolume(Math.round(S.vol*100));armWaitTap()})
   .catch(e=>{if(cur()!==tr||ARM.state!=='down')return;toast(t('ytFail')+' ('+String(e)+')');directEmbed(tr,(tr.duration||0)*f)});return}
  E.seek(d>0?f*d:0);E.play();
+ if(S.skin==='radio'&&kind()==='file'&&ac&&volGain){const g=volGain.gain;g.cancelScheduledValues(ac.currentTime);g.setValueAtTime(0,ac.currentTime);g.setTargetAtTime(gainFor(S.vol),ac.currentTime+.08,.45)}
  if(kind()==='yt')armWaitTap()}
 async function playFrom(f){const my=++seq;prime();S.motor=true;renderControls();ARM.state='moving';applyCrackle();
  if(ARM.lift<.9&&!await moveArm(ARM.angle,1,220))return;if(my!==seq)return;
@@ -721,7 +816,7 @@ async function playFrom(f){const my=++seq;prime();S.motor=true;renderControls();
  if(!await moveArm(a,0,420))return;if(my!==seq)return;needleDown(f)}
 async function stopAll(){const my=++seq;const was=ARM.state;S.motor=false;if(was==='down')S.pos=E.time();ARM.state='moving';applyCrackle();renderControls();mediaState('paused');
  if(waitTimer){clearTimeout(waitTimer);waitTimer=null}ytWrap.classList.remove('tap');
- if(was==='down')await brake();else E.pause();if(my!==seq)return;
+ if(was==='down')await(S.skin==='radio'?fadeOut():brake());else E.pause();if(my!==seq)return;
  if(!await moveArm(ARM.angle,1,240))return;if(my!==seq)return;
  if(!await moveArm(0,1,800))return;if(my!==seq)return;
  await moveArm(0,.3,260);if(my!==seq)return;ARM.state='rest';renderControls()}
@@ -795,6 +890,52 @@ spinEl.addEventListener('pointerup',endHand);spinEl.addEventListener('pointercan
 spinEl.addEventListener('keydown',e=>{const k={ArrowRight:5,ArrowUp:5,ArrowLeft:-5,ArrowDown:-5}[e.key];if(k==null||!cur())return;e.preventDefault();e.stopPropagation();
  const du=E.dur();if(ARM.state==='down')E.seek(clamp(E.time()+k,0,du));else{S.pos=clamp(S.pos+k,0,du);showProgress(S.pos,du)}});
 
+/* ---------------- Radio: tuning knob and dial pointer ---------------- */
+const tuneEl=$('#tune'),trot=$('#trot'),rsvg=$('#rsvg');let trotA=0;const SEC_PER_TURN=8;
+tuneEl.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();ensureAudio();if(!cur())return;
+ const r=tuneEl.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;const wasDown=ARM.state==='down';const t0=wasDown?E.time():S.pos;if(wasDown)E.pause();
+ hand={cx,cy,last:Math.atan2(e.clientY-cy,e.clientX-cx),acc:0,t0,nt:t0,wasDown,ls:0,knob:1};tuning=true;applyCrackle();try{tuneEl.setPointerCapture(e.pointerId)}catch(x){}});
+tuneEl.addEventListener('pointermove',e=>{if(!hand||!hand.knob)return;const a=Math.atan2(e.clientY-hand.cy,e.clientX-hand.cx);let d=(a-hand.last)*180/Math.PI;
+ if(d>180)d-=360;if(d<-180)d+=360;hand.last=a;hand.acc+=d;trotA+=d;trot.style.transform=`rotate(${trotA.toFixed(1)}deg)`;
+ const du=E.dur();hand.nt=clamp(hand.t0+hand.acc/360*SEC_PER_TURN,0,du>0?du-.2:1e9);showProgress(hand.nt,du);
+ const now=performance.now();if(hand.wasDown&&kind()==='file'&&now-hand.ls>90){hand.ls=now;E.seek(hand.nt)}});
+const endTune=()=>{if(!hand||!hand.knob)return;const h=hand;hand=null;tuning=false;
+ if(h.wasDown&&ARM.state==='down'){E.seek(h.nt);E.play()}else S.pos=h.nt;applyCrackle()};
+tuneEl.addEventListener('pointerup',endTune);tuneEl.addEventListener('pointercancel',endTune);
+const dialHit=$('#dialHit');
+const dialF=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(rsvg.getScreenCTM().inverse());return clamp((p.x-110)/600,0,.995)};
+dialHit.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();ensureAudio();if(!cur())return;const wasDown=ARM.state==='down';if(wasDown)E.pause();
+ dialDrag={wasDown,f:dialF(e)};tuning=true;applyCrackle();showProgress(dialDrag.f*E.dur(),E.dur());try{dialHit.setPointerCapture(e.pointerId)}catch(x){}});
+dialHit.addEventListener('pointermove',e=>{if(!dialDrag)return;dialDrag.f=dialF(e);const du=E.dur();showProgress(dialDrag.f*du,du)});
+const endDial=()=>{if(!dialDrag)return;const g=dialDrag;dialDrag=null;tuning=false;const du=E.dur();
+ if(g.wasDown&&ARM.state==='down'){E.seek(g.f*du);E.play();applyCrackle()}
+ else{S.pos=g.f*du;applyCrackle();if(ARM.state==='rest'&&S.tracks.length)startStop()}};
+dialHit.addEventListener('pointerup',endDial);dialHit.addEventListener('pointercancel',endDial);
+const radioKey=e=>{const k={ArrowRight:5,ArrowUp:5,ArrowLeft:-5,ArrowDown:-5}[e.key];if(k==null||!cur())return;e.preventDefault();e.stopPropagation();
+ const du=E.dur();if(ARM.state==='down')E.seek(clamp(E.time()+k,0,du));else{S.pos=clamp(S.pos+k,0,du);showProgress(S.pos,du)}};
+tuneEl.addEventListener('keydown',radioKey);dialHit.addEventListener('keydown',radioKey);
+function buildDial(){const x0=110,x1=710;let h='';
+ for(let i=0;i<=60;i++){const x=x0+(x1-x0)*i/60,big=i%6===0;h+=`<line class="tk" x1="${x}" y1="${big?638:650}" x2="${x}" y2="668"/>`}
+ [55,60,70,80,90,100,110,120,130,140,160].forEach((f,i)=>{h+=`<text class="fq" x="${x0+(x1-x0)*i/10}" y="628">${f}</text>`});
+ const c=t('cities');c.forEach((n,i)=>{const x=x0+(x1-x0)*(i+.5)/c.length;h+=`<line class="tk" x1="${x}" y1="748" x2="${x}" y2="758"/><text class="ct" x="${x}" y="784">${esc(n)}</text>`});
+ $('#scale').innerHTML=h;$('#rBrand').textContent=t('brand')}
+function applySkin(k){S.skin=k==='radio'?'radio':'gramo';store.set('skin',S.skin);R.classList.toggle('radio',S.skin==='radio');
+ const c=$('#lblCrk');c.dataset.t=S.skin==='radio'?'static':'crackle';c.textContent=t(c.dataset.t);
+ const f=$('#footT');f.dataset.t=S.skin==='radio'?'footRadio':'footNote';f.textContent=t(f.dataset.t);
+ player.classList.remove('fade');void player.offsetWidth;player.classList.add('fade');applyCrackle();renderControls();fit()}
+const needleG=$('#rNeedle'),eyeSh=$('#eyeShadow'),coneG=$('#cone');
+function drawRadio(n){const d=E.dur();let f;
+ if(dialDrag)f=dialDrag.f;else if(hand)f=d>0?hand.nt/d:0;else f=d>0?(ARM.state==='down'?E.time():S.pos)/d:0;
+ needleG.setAttribute('transform',`translate(${(110+600*clamp(f||0,0,1)).toFixed(1)} 0)`);
+ let tgt=0;const playing=ARM.state==='down'&&!hand&&!dialDrag;
+ if(playing){if(kind()==='file'&&an&&!au.paused){an.getByteTimeDomainData(anBuf);let sum=0;for(let i=0;i<anBuf.length;i++){const v=(anBuf[i]-128)/128;sum+=v*v}tgt=Math.min(1,Math.sqrt(sum/anBuf.length)*3.2)}
+  else if(kind()==='yt')tgt=.42+.22*Math.sin(n/190)*Math.sin(n/57)+Math.random()*.12}
+ if(tuning)tgt=.15+Math.random()*.35;
+ level+=(tgt-level)*.25;
+ const on=S.power,th=on?(1-level)*80+8:120,r=33,cx=870,cy=598,a1=(-th/2)*Math.PI/180,a2=(th/2)*Math.PI/180;
+ eyeSh.setAttribute('d',`M${cx} ${cy}L${(cx+r*Math.sin(a1)).toFixed(1)} ${(cy-r*Math.cos(a1)).toFixed(1)}A${r} ${r} 0 0 1 ${(cx+r*Math.sin(a2)).toFixed(1)} ${(cy-r*Math.cos(a2)).toFixed(1)}Z`);
+ coneG.setAttribute('transform',`translate(500 300) scale(${(1+level*.035).toFixed(4)}) translate(-500 -300)`)}
+
 /* ---------------- Rendering ---------------- */
 const hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h};
 function renderNow(){const tr=cur(),has=!!tr;
@@ -802,6 +943,7 @@ function renderNow(){const tr=cur(),has=!!tr;
  $('#npArtist').textContent=has?(tr.artist||''):t('emptySub');$('#npArtist').classList.toggle('wrap',!has);
  $('#npMeta').innerHTML=has?`<span class="badge ${tr.type==='yt'?'yt':''}">${esc(t(tr.type==='yt'?'yt':'file'))}</span><span>${esc(tr.album||(t('track')+' '+(S.idx+1)+' / '+S.tracks.length))}</span>`:'';
  $('#plTitle').textContent=has?tr.title:t('emptyTitle');$('#plSub').textContent=has?([tr.artist,t(tr.type==='yt'?'yt':'file')].filter(Boolean).join(' · ')):t('emptySub');
+ {const tt=has?tr.title:t('emptyTitle');$('#dialTitle').textContent=tt.length>34?tt.slice(0,33)+'…':tt}
  $('#emptyCta').hidden=has;$('#prog').hidden=!has;
  const isYT=has&&tr.type==='yt';
  const cv=coverURL(tr),h=hue(has?tr.title:'gramophone');const c=$('#cover');
@@ -822,7 +964,7 @@ const ICON={up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 function renderLib(){const L2=$('#libList');
  L2.innerHTML=S.tracks.length?S.tracks.map((tr,i)=>`<li class="li ${i===S.idx?'on':''}" data-i="${i}"><button class="li-play" data-act="play"><span class="n">${i+1}</span><span class="tt"><b>${esc(tr.title)}</b><small>${esc([tr.artist,t(tr.type==='yt'?'yt':'file')].filter(Boolean).join(' · '))}</small></span><span class="d">${tr.duration?fmt(tr.duration):''}</span></button><span class="acts"><button data-act="up" aria-label="${esc(t('up'))}">${ICON.up}</button><button data-act="down" aria-label="${esc(t('down'))}">${ICON.down}</button><button data-act="del" aria-label="${esc(t('del'))}">${ICON.del}</button></span></li>`).join(''):`<li class="lib-empty">${esc(t('libEmpty'))}</li>`;
  renderUpNext()}
-function renderControls(){$('#power').setAttribute('aria-pressed',S.power);
+function renderControls(){$('#power').setAttribute('aria-pressed',S.power);R.classList.toggle('rlit',S.power);$$('[data-skin]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.skin===S.skin));
  const lit=S.power&&S.light;$('#lamp').classList.toggle('on',lit);spinEl.classList.toggle('lit',lit);$('#lampBtn').setAttribute('aria-checked',S.light);
  $('#ledStart').classList.toggle('on',S.power&&S.motor);$('#ledStop').classList.toggle('on',S.power&&!S.motor);
  $$('.rb').forEach(b=>{const on=+b.dataset.rpm===S.rpm;b.setAttribute('aria-pressed',on);b.querySelector('.led').classList.toggle('on',on&&S.power)});
@@ -904,6 +1046,8 @@ function applyLang(l){lang=T[l]?l:'ar';store.set('lang',lang);R.lang=lang;R.dir=
  $$('[data-tp]').forEach(el=>el.placeholder=t(el.dataset.tp));
  $$('[data-ta]').forEach(el=>{el.setAttribute('aria-label',t(el.dataset.ta));el.title=t(el.dataset.ta)});
  $('#cue').setAttribute('aria-label',t('cue'));$('#rest').setAttribute('aria-label',t('restArm'));$('#lampBtn').setAttribute('aria-label',t('lampT'));$('#armHit').setAttribute('aria-label',t('seek'));
+ $('#tune').setAttribute('aria-label',t('tuneT'));$('#dialHit').setAttribute('aria-label',t('dialT'));buildDial();
+ {const c=$('#lblCrk');c.dataset.t=S.skin==='radio'?'static':'crackle';c.textContent=t(c.dataset.t);const f=$('#footT');f.dataset.t=S.skin==='radio'?'footRadio':'footNote';f.textContent=t(f.dataset.t)}
  buildSwatches();renderAll();fit()}
 
 /* ---------------- Knobs ---------------- */
@@ -984,7 +1128,9 @@ $('#bPrev').addEventListener('click',prev);$('#bNext').addEventListener('click',
 $('#bAdd').addEventListener('click',()=>openSheet('shAdd'));$('#emptyCta').addEventListener('click',()=>openSheet('shAdd'));$('#libAdd').addEventListener('click',()=>openSheet('shAdd'));
 $('#bLib').addEventListener('click',()=>openSheet('shLib'));$('#bLib2').addEventListener('click',()=>openSheet('shLib'));
 $('#bSet').addEventListener('click',()=>openSheet('shSet'));$('#pSet').addEventListener('click',()=>openSheet('shSet'));
-$('#bHide').addEventListener('click',()=>setLid(false));$$('.hinge').forEach(h=>h.addEventListener('click',()=>setLid(false)));
+$('#bHide').addEventListener('click',()=>setLid(false));
+$('#bSkin').addEventListener('click',()=>{click();applySkin(S.skin==='radio'?'gramo':'radio')});$('#pSkin').addEventListener('click',()=>{click();applySkin(S.skin==='radio'?'gramo':'radio')});
+$$('[data-skin]').forEach(b=>b.addEventListener('click',()=>applySkin(b.dataset.skin)));$$('.hinge').forEach(h=>h.addEventListener('click',()=>setLid(false)));
 $('#pLid').addEventListener('click',()=>setLid(true));$('#pFull').addEventListener('click',toggleFull);
 $('#sLid').addEventListener('click',()=>setLid(!!S.nolid));
 $('#art').addEventListener('click',()=>{if(cur())cue();else openSheet('shAdd')});
@@ -1035,7 +1181,7 @@ document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,[rol
  const k=e.key.toLowerCase();
  if(e.key===' '){e.preventDefault();startStop()}
  else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){if(ARM.state==='down'){e.preventDefault();E.seek(clamp(E.time()+(e.key==='ArrowRight'?10:-10),0,E.dur()))}}
- else if(k==='n')next();else if(k==='p')prev();else if(k==='c')cue();else if(k==='h')setLid(!!S.nolid);else if(k==='f')toggleFull()});
+ else if(k==='n')next();else if(k==='p')prev();else if(k==='c')cue();else if(k==='h')setLid(!!S.nolid);else if(k==='r')applySkin(S.skin==='radio'?'gramo':'radio');else if(k==='f')toggleFull()});
 
 /* ---------------- Animation loop ---------------- */
 let lastT=performance.now();
@@ -1043,11 +1189,12 @@ function frame(n){const dt=Math.min(.05,(n-lastT)/1000);lastT=n;
  if(!hand){const target=S.power&&S.motor?(S.rpm===45?270:200)*(1+S.pitch/100):0;
   const acc=target>omega?260:150;omega+=clamp(target-omega,-acc*dt,acc*dt);
   if(omega>.01){rot=(rot+omega*dt)%360;spinEl.style.transform=`rotate(${rot.toFixed(2)}deg)`}
-  if(ARM.state==='down'&&!ARM.tw&&cur()){const d=E.dur(),tm=E.time();if(d>0)setArm(angleForF(tm/d),0);showProgress(tm,d)}}
+  if(ARM.state==='down'&&!ARM.tw&&cur()&&!dialDrag){const d=E.dur(),tm=E.time();if(d>0)setArm(angleForF(tm/d),0);showProgress(tm,d)}}
+ if(S.skin==='radio')drawRadio(n);
  requestAnimationFrame(frame)}
 
 /* ---------------- Boot ---------------- */
-applyMetal(S.metal);applyFinish(S.finish);applyScene(S.scene);applyLang(lang);setArm(0,.3);requestAnimationFrame(frame);
+R.classList.toggle('radio',S.skin==='radio');applyMetal(S.metal);applyFinish(S.finish);applyScene(S.scene);applyLang(lang);setArm(0,.3);requestAnimationFrame(frame);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 DB.open().then(async()=>{const ph=await DB.kvGet('bgPhoto');if(ph){try{photoURL=URL.createObjectURL(ph)}catch(e){}}buildSwatches();applyScene(store.get('scene','lamp'));
  const rows=await DB.all();S.tracks=rows.sort((a,b)=>(a.order??0)-(b.order??0));
